@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>20-15 · Four-corona obstruction</title>
+<style>
+:root {
+  color-scheme:light dark;
+  --canvas:Canvas;--ink:CanvasText;
+  --edge:color-mix(in srgb,CanvasText 53%,Canvas);
+  --rule:color-mix(in srgb,CanvasText 18%,Canvas);
+  --muted:color-mix(in srgb,CanvasText 74%,Canvas);
+  --blue:light-dark(#164ab8,#85b6ff);--saffron:light-dark(#994500,#ffa45a);
+  --root:light-dark(#063f41,#bff6e8);--one:light-dark(#4fa794,#68bcad);
+  --two:light-dark(#b3ddd4,#326a63);--three:light-dark(#e1eeeb,#1c393b);
+  --a:light-dark(#87b2ff,#558bec);--moving:light-dark(#ffbc68b8,#ffc180b8);
+  --aEdge:var(--blue);--bEdge:var(--saffron);
+  --aTint:color-mix(in srgb,var(--blue) 20%,Canvas);
+  --bTint:color-mix(in srgb,var(--saffron) 20%,Canvas);
+  --alert:light-dark(#c32c45,#ff637a);
+  --dangerTint:color-mix(in srgb,var(--alert) 25%,Canvas);
+}
+* { box-sizing:border-box }
+body { margin:0; background:var(--canvas); color:var(--ink); font:15px/1.45 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+main { margin:0 auto; padding:clamp(14px,4vw,36px); max-width:1000px; }
+h1,h2,p,form,dl { margin:0; }
+h1 { font-size:clamp(1.3rem,3vw,1.8rem); font-weight:610; letter-spacing:-.025em }
+h2 { font-size:1.08rem; font-weight:550 }
+#outcome { font-size:.89rem; margin-top:.26rem; color:var(--muted) }
+header { border-bottom:1px solid var(--rule); padding-bottom:1rem }
+nav,form { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 }
+button,select { font:inherit; color:inherit; background:var(--canvas); border:1px solid var(--rule); padding:7px 9px; border-radius:6px; min-height:37px; }
+button[aria-pressed="true"] { background:var(--ink); color:var(--canvas) }
+button:hover,select:hover { border-color:var(--muted) }
+select { width:100%; min-width:0; }
+form label { flex:1 1 260px; min-width:0; }
+form label>span { display:block; font-size:.86rem; margin-bottom:.22rem }
+input[type="range"] { width:100%; margin:0; accent-color:var(--root); min-height:32px; }
+#stage { padding:14px 0 12px; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); }
+#legend { display:flex; gap:8px 18px; align-items:center; justify-content:center; flex-wrap:wrap; font-size:.86rem }
+#legend span { display:inline-flex; align-items:center; gap:6px; }
+#legend i { display:inline-block; width:14px; height:14px; border:1px solid var(--edge); border-radius:2px }
+#plot { width:100%; min-width:0; margin:8px auto; }
+svg { display:block; max-width:100%; height:auto; margin:auto; }
+#selection { text-align:center; }
+#detail { margin:14px 0; display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:10px 22px; }
+dt { color:var(--muted); font-size:.84rem; }
+dd { margin:2px 0 0; white-space:pre-wrap; font-family:ui-monospace,monospace; font-size:.87rem; overflow-wrap:anywhere; }
+details,footer { margin-top:1rem; font-size:.89rem; }
+summary { font-weight:550; }
+details p { margin-top:.55rem; max-width:80ch }
+footer { border-top:1px solid var(--rule); color:var(--muted); padding:12px 0; }
+#failure { color:var(--alert); font-weight:600; }
+@media (max-width:590px) {
+  #detail { grid-template-columns:1fr; }
+  nav button { flex:1 1 43%; }
+  nav { gap:6px; }
+  h2 { font-size:1rem; }
+}
+@media (pointer:coarse){button,select,input[type="range"] { min-height:44px; font-size:16px; }}
+</style>
+</head>
+<body>
+<main id="inspect20">
+<header>
+<h1>20-15 · Why a fourth corona fails</h1>
+<p id="outcome" aria-live="polite">Checking both witnesses and all possible branches…</p>
+<p id="failure" role="alert" hidden></p>
+<noscript>The exact computation needs JavaScript. The offline proof and certificates are also available in the research package.</noscript>
+</header>
+<section id="content" hidden>
+<nav aria-label="Proof stage">
+<button data-mode="witness" type="button">Two witnesses</button>
+<button data-mode="slides" type="button">Slides</button>
+<button data-mode="choices" type="button">21 assignments</button>
+<button data-mode="cuts" type="button">16 prefixes</button>
+</nav>
+<form onsubmit="return false">
+<label><span id="itemLabel">Prefix</span><select id="item"></select></label>
+<label id="subfield"><span id="subLabel">Neighborhood pair</span><select id="sub"></select></label>
+<label id="offset" hidden><span>Illustrated offset s = <output id="phaseValue">0.50</output></span><input id="phase" type="range" min="1" max="99" step="1" value="50"></label>
+</form>
+<div id="stage">
+<div id="selection" aria-live="polite"><h2 id="caption"></h2><p id="note"></p></div>
+<div id="plot"></div>
+<div id="legend"></div>
+</div>
+<dl id="detail"></dl>
+<details>
+<summary>What the checks establish</summary>
+<p>Every tile may be rotated, reflected and translated arbitrarily. Interiors are disjoint. Even a single common point counts as contact. A corona must put the whole preceding union in the interior. A strict prefix is a disk. Both witnesses have three strict coronas. Their layer counts differ.</p>
+<p>At a saturated lattice vertex, the incident angles partition the circle into multiples of 60°. Each contributing tile is registered or passes through the vertex along a straight edge. The second case becomes a half-plane covering three sectors. The relaxation forgets the rest of that body. Of 4,000 angular covers, two use such half-planes. In both cases the two marked blockers rule out every offset in each open interval. The drawing shows one common triangle per interval, sufficient to force an overlap. All other contacts, including point contacts, are accounted for because the full lattice halo is occupied.</p>
+<p>The seven eligible root neighborhoods give 21 ways to label their neighbors while retaining the necessary local support. Only five assignments have compatible continuations through the third layer. Their 16 prefixes are those still eligible for four under this test. The witnesses in the first tab belong to the larger set of three-corona patches. Eight retained prefixes lack a required neighborhood. In each remaining prefix two frontier centers force incompatible choices. The red cell shows one shared unit triangle for the selected pair of proposed copies.</p>
+<p>Pose [a, b, c, d, u, v] sends (x, y) to (ax+by+u, cx+dy+v) on basis vectors (1,0), (½,√3/2). The triangle (x,y,0) has vertices (x,y), (x+1,y), (x,y+1). Flag 1 denotes the other half of the unit parallelogram. The first 3,998 star IDs use the pinned atlas order, starting at zero. Assignment and prefix numbers here start at one.</p>
+</details>
+<footer>Craig S. Kaplan · 20iamond_2up.txt · physical lines 15–16 · record 8 of 142 · Hc = Hh = 3</footer>
+</section>
+</main>
+<script id="records" type="application/json">{"identity":{"repo":"spirosrap/method-first-math","commit":"6534c7e2506d287eee9c9215799da916c20fd80c","replay_sha256":"9748ac754e9d8107c4b6963d9630cdd04e3a72c07b20204091ae19b93898e788","catalogue":"https://cs.uwaterloo.ca/~csk/heesch/iamond/20iamond_2up.txt","catalogue_sha256":"ab1ad90241e1147179b4c2d439195293698ffb09e273e043950bbed269079da4","all_matching_physical_lines_one_based":[15],"record_one_based":8,"frame_index_one_based":10,"compact_frame_index_one_based":10,"source_pairs":"-6 3 -5 1 -3 0 -5 4 -3 3 -2 1 0 0 1 -2 3 -3 -3 6 -2 4 0 3 1 1 3 0 4 -2 6 -3 -2 7 0 6 1 4 7 -2","source_next_line":"Hc = 3 Hh = 3","record_15_next_line":"Hc = 1 Hh = 2","source_frame":{"id":"20-15","source":"20iamond_2up.txt","line":15,"Hc":3,"Hh":3,"shape":[[-2,0,1],[-2,1,0],[-2,1,1],[-1,0,0],[-1,0,1],[-1,1,0],[-1,1,1],[-1,2,0],[-1,2,1],[0,-1,1],[0,0,0],[0,0,1],[0,1,0],[0,1,1],[0,2,0],[1,-1,0],[1,-1,1],[1,0,0],[2,-1,0],[2,-1,1]],"span":22},"canonical_triples":[[0,0,1],[0,1,0],[0,1,1],[0,2,0],[0,2,1],[1,1,0],[1,1,1],[1,2,0],[1,2,1],[1,3,0],[1,3,1],[2,0,1],[2,1,0],[2,1,1],[2,2,0],[2,2,1],[2,3,0],[3,0,0],[3,0,1],[3,1,0]],"canonical_vertex_map":[0,1,-1,-1,1,3]},"cut":{"first":3998,"raw":332,"poses":[[1,0,0,1,-5,2],[-1,0,0,-1,-4,3],[1,0,-1,-1,-5,4],[-1,0,1,1,-4,2],[-1,0,0,-1,-4,4],[-1,-1,0,1,-3,1],[-1,0,0,-1,-3,1],[0,1,-1,-1,-5,4],[-1,0,1,1,-3,0],[-1,-1,0,1,-3,2],[0,1,1,0,-5,2],[-1,-1,1,0,-3,3],[1,1,-1,0,-5,2],[0,-1,1,1,-3,1],[0,-1,-1,0,-3,3],[0,1,1,0,-5,3],[1,0,0,1,-4,3],[-1,0,0,-1,-3,4],[-1,0,1,1,-3,3],[1,1,0,-1,-4,0],[-1,-1,0,1,-2,-1],[0,1,-1,-1,-4,2],[0,-1,1,1,-2,-2],[-1,0,1,1,-2,-2],[0,1,1,0,-4,0],[-1,-1,1,0,-2,1],[1,1,-1,0,-4,0],[1,1,0,-1,-4,2],[0,-1,-1,0,-2,1],[-1,-1,0,1,-2,2],[0,1,-1,-1,-4,5],[0,1,1,0,-4,3],[-1,-1,1,0,-2,4],[1,1,-1,0,-4,3],[0,-1,1,1,-2,2],[1,1,0,-1,-4,5],[0,-1,-1,0,-2,5],[-1,0,0,-1,-2,5],[-1,0,1,1,-2,4],[-1,0,0,-1,-2,6],[0,1,-1,-1,-3,0],[-1,-1,1,0,-1,-1],[0,-1,-1,0,-1,-1],[-1,0,0,-1,-1,0],[-1,-1,0,1,-1,3],[0,1,1,0,-3,4],[-1,-1,1,0,-1,5],[0,-1,1,1,-1,3],[1,1,0,-1,-3,6],[0,1,1,0,-3,5],[0,-1,1,1,-1,4],[0,-1,-1,0,-1,6],[-1,0,0,-1,-1,6],[-1,-1,0,1,0,-2],[-1,0,1,1,0,-3],[0,1,1,0,-2,-1],[1,1,-1,0,-2,-1],[-1,-1,0,1,0,4],[-1,0,1,1,0,3],[0,1,1,0,-2,5],[0,-1,1,1,0,4],[1,0,-1,-1,-1,6],[0,1,-1,-1,-1,-1],[0,-1,-1,0,1,-2],[1,0,0,1,0,-3],[-1,0,0,-1,1,-1],[0,1,-1,-1,-1,5],[-1,-1,1,0,1,4],[1,1,0,-1,-1,5],[-1,0,0,-1,1,5],[-1,-1,0,1,2,-3],[1,1,-1,0,0,-2],[-1,0,0,-1,2,3],[0,1,1,0,0,4],[0,-1,1,1,2,3],[1,1,0,-1,1,-2],[0,1,1,0,1,2],[0,-1,1,1,3,1],[1,0,-1,-1,2,3],[0,1,1,0,2,-4],[-1,0,0,-1,4,-2],[-1,-1,1,0,4,1],[1,1,0,-1,2,2],[-1,-1,1,0,5,-4],[0,-1,-1,0,5,-2],[1,0,0,1,4,-3],[0,1,1,0,4,-2],[0,1,-1,-1,4,1],[-1,0,1,1,6,-3],[-1,0,0,-1,6,0]],"slip":[{"body":[22,36,70,72,83,87],"flat":[[[-2,1],1],[[-2,2],1]],"dead":[22,36,70]},{"body":[22,36,71,72,83,87],"flat":[[[-2,1],1],[[-2,2],1]],"dead":[22,36,71]}],"levels":[[354,403,702,716,725,736,1054,1612,1945,2008,2019,2607,2711,2724,3090,3172,3173,3246,3357,3359,3435,3440,3530,3906,3909,3913,3932,3975,3980,3984,3990],[2019,3172,3173,3246,3357,3359,3435,3932,3975,3980,3984],[3173,3246,3357,3359,3435,3975,3984],[3173,3246,3359,3435,3975],[3173,3246,3359,3435,3975]],"steady":[[3173,[[23,3435],[34,3246],[71,3975],[72,3173],[83,3173],[87,3246]]],[3173,[[23,3435],[34,3246],[71,3975],[72,3173],[83,3246],[87,3246]]],[3246,[[24,3435],[34,3359],[71,3173],[72,3975],[83,3173],[87,3173]]],[3246,[[24,3435],[34,3359],[71,3173],[72,3975],[83,3246],[87,3173]]],[3359,[[27,3435],[66,3359],[71,3246],[81,3359],[83,3975],[88,3435]]],[3435,[[29,3975],[38,3173],[43,3435],[73,3246],[75,3975],[82,3359],[88,3359]]],[3975,[[34,3173],[53,3435],[72,3246],[75,3435],[87,3359]]]],"paths":[[71,72],[87,87]],"target":83,"roots":[{"id":3173,"choices":[{"neighbors":[[23,3435],[34,3246],[71,3975],[72,3172],[83,3173],[87,3246]],"leaves":[]},{"neighbors":[[23,3435],[34,3246],[71,3975],[72,3172],[83,3246],[87,3246]],"leaves":[]},{"neighbors":[[23,3435],[34,3246],[71,3975],[72,3172],[83,3932],[87,3246]],"leaves":[]},{"neighbors":[[23,3435],[34,3246],[71,3975],[72,3173],[83,3173],[87,3246]],"leaves":[]},{"neighbors":[[23,3435],[34,3246],[71,3975],[72,3173],[83,3246],[87,3246]],"leaves":[]},{"neighbors":[[23,3435],[34,3246],[71,3975],[72,3173],[83,3932],[87,3246]],"leaves":[]}]},{"id":3246,"choices":[{"neighbors":[[24,3435],[34,3359],[71,3173],[72,3975],[83,3173],[87,3173]],"leaves":[]},{"neighbors":[[24,3435],[34,3359],[71,3173],[72,3975],[83,3246],[87,3173]],"leaves":[]},{"neighbors":[[24,3435],[34,3359],[71,3173],[72,3975],[83,3932],[87,3173]],"leaves":[]},{"neighbors":[[24,3435],[34,3359],[71,3173],[72,3980],[83,3173],[87,3932]],"leaves":[]},{"neighbors":[[24,3435],[34,3359],[71,3173],[72,3980],[83,3246],[87,3932]],"leaves":[]},{"neighbors":[[24,3435],[34,3359],[71,3173],[72,3980],[83,3932],[87,3932]],"leaves":[]}]},{"id":3357,"choices":[{"neighbors":[[27,3984],[66,3357],[70,3984],[81,3357],[83,2019],[88,3984]],"leaves":[]},{"neighbors":[[27,3984],[66,3359],[70,3984],[81,3357],[83,2019],[88,3984]],"leaves":[]}]},{"id":3359,"choices":[{"neighbors":[[27,3435],[66,3357],[71,3246],[81,3357],[83,3980],[88,3984]],"leaves":[]},{"neighbors":[[27,3435],[66,3357],[71,3246],[81,3359],[83,3975],[88,3435]],"leaves":[]},{"neighbors":[[27,3435],[66,3359],[71,3246],[81,3357],[83,3980],[88,3984]],"leaves":[{"second":[[[-1,-1,0,1,-5,2],3435],[[-1,0,0,-1,-4,0],3975],[[-1,0,0,-1,-3,7],3246],[[-1,0,0,-1,5,-6],354],[[0,-1,-1,0,1,7],3435],[[0,-1,1,1,1,-7],3172],[[0,-1,1,1,8,-6],2019],[[0,1,-1,-1,-2,-2],3173],[[0,1,-1,-1,3,6],725],[[1,0,-1,-1,5,3],3984],[[1,0,0,1,-5,4],3975],[[1,1,-1,0,7,-1],3357]],"cut":{"stars":[[[0,-1,1,1,-1,9],[3974,3975]],[[0,1,1,0,1,8],[3564,3565,3566]]],"hits":[[-3,13,0],[-1,11,1],[-3,13,0],[-3,13,0],[-1,14,0],[-3,13,0]]}},{"second":[[[-1,-1,0,1,-5,2],3435],[[-1,0,0,-1,-4,0],3975],[[-1,0,0,-1,-3,7],3246],[[-1,0,0,-1,5,-6],354],[[0,-1,-1,0,1,7],3435],[[0,-1,1,1,1,-7],3172],[[0,-1,1,1,8,-6],2019],[[0,1,-1,-1,-2,-2],3173],[[0,1,-1,-1,3,6],2008],[[1,0,-1,-1,5,3],3984],[[1,0,0,1,-5,4],3975],[[1,1,-1,0,7,-1],3357]],"cut":{"stars":[[[0,-1,1,1,-1,9],[3974,3975]],[[0,1,1,0,1,8],[3558,3559,3560]]],"hits":[[-3,13,0],[-1,11,1],[-3,13,0],[-3,13,0],[-1,14,0],[-3,13,0]]}}]},{"neighbors":[[27,3435],[66,3359],[71,3246],[81,3359],[83,3975],[88,3435]],"leaves":[{"second":[[[-1,-1,0,1,-5,2],3435],[[-1,0,0,-1,-4,0],3975],[[-1,0,0,-1,-3,7],3246],[[-1,0,0,-1,5,-6],3173],[[0,-1,-1,0,1,7],3435],[[0,-1,1,1,1,-7],3173],[[0,-1,1,1,6,1],3246],[[0,1,-1,-1,-2,-2],3173],[[0,1,-1,-1,3,6],3975],[[1,0,-1,-1,7,-4],3435],[[1,0,0,1,-5,4],3975],[[1,0,0,1,8,-1],3173],[[1,1,-1,0,8,-3],3975]],"cut":{"stars":[[[1,0,0,1,3,-9],[3975,3978]],[[0,1,-1,-1,7,-8],[3240,3241,3246]]],"hits":[[5,-13,0],[5,-13,0],[5,-13,0],[5,-11,1],[5,-11,1],[5,-11,1]]}},{"second":[[[-1,-1,0,1,-5,2],3435],[[-1,0,0,-1,-4,0],3975],[[-1,0,0,-1,-3,7],3246],[[-1,0,0,-1,5,-6],3173],[[0,-1,-1,0,1,7],3435],[[0,-1,1,1,1,-7],3246],[[0,-1,1,1,6,1],3246],[[0,1,-1,-1,-2,-2],3173],[[0,1,-1,-1,3,6],3975],[[1,0,-1,-1,7,-4],3435],[[1,0,0,1,-5,4],3975],[[1,0,0,1,8,-1],3173],[[1,1,-1,0,8,-3],3975]],"cut":{"stars":[[[-1,-1,1,0,-1,-7],[]]],"hits":[]}},{"second":[[[-1,-1,0,1,-5,2],3435],[[-1,0,0,-1,-4,0],3975],[[-1,0,0,-1,-3,7],3246],[[-1,0,0,-1,5,-6],3173],[[0,-1,-1,0,1,7],3435],[[0,-1,1,1,1,-7],3932],[[0,-1,1,1,6,1],3246],[[0,1,-1,-1,-2,-2],3173],[[0,1,-1,-1,3,6],3975],[[1,0,-1,-1,7,-4],3435],[[1,0,0,1,-5,4],3975],[[1,0,0,1,8,-1],3173],[[1,1,-1,0,8,-3],3975]],"cut":{"stars":[[[1,0,0,1,3,-9],[3980,3983]],[[0,1,-1,-1,7,-8],[3240,3241,3246]]],"hits":[[5,-13,0],[5,-13,0],[5,-13,0],[5,-11,1],[5,-11,1],[5,-11,1]]}}]}]},{"id":3435,"choices":[{"neighbors":[[29,3975],[38,3173],[43,3435],[73,3246],[75,3975],[82,3359],[88,3359]],"leaves":[{"second":[[[-1,-1,0,1,-3,-2],3359],[[-1,-1,0,1,1,8],3173],[[-1,-1,0,1,6,-5],3246],[[-1,-1,1,0,10,-5],3435],[[0,-1,-1,0,-6,9],3246],[[0,-1,-1,0,-1,-4],3246],[[0,-1,-1,0,3,6],3975],[[0,-1,-1,0,7,1],3359],[[0,1,-1,-1,5,5],3435],[[1,0,-1,-1,-7,3],3359],[[1,0,-1,-1,-4,9],3173],[[1,0,-1,-1,1,-4],3173],[[1,1,0,-1,-7,5],3246]],"cut":{"stars":[[[-1,-1,0,1,-8,11],[3359,3360]],[[0,1,1,0,-9,7],[3172,3173]]],"hits":[[-14,10,0],[-14,10,0],[-14,10,0],[-14,10,0]]}},{"second":[[[-1,-1,0,1,-3,-2],3359],[[-1,-1,0,1,1,8],354],[[-1,-1,0,1,6,-5],3246],[[-1,-1,1,0,10,-5],3435],[[0,-1,-1,0,-6,9],3246],[[0,-1,-1,0,-1,-4],3246],[[0,-1,-1,0,3,6],3980],[[0,-1,-1,0,7,1],3357],[[0,1,-1,-1,5,5],3984],[[1,0,-1,-1,-7,3],3359],[[1,0,-1,-1,-4,9],3172],[[1,0,-1,-1,1,-4],3173],[[1,1,0,-1,-7,5],3246]],"cut":{"stars":[[[-1,-1,0,1,-8,11],[3359,3360]],[[0,1,1,0,-9,7],[3172,3173]]],"hits":[[-14,10,0],[-14,10,0],[-14,10,0],[-14,10,0]]}},{"second":[[[-1,-1,0,1,-3,-2],3359],[[-1,-1,0,1,1,8],1945],[[-1,-1,0,1,6,-5],3246],[[-1,-1,1,0,10,-5],3435],[[0,-1,-1,0,-6,9],3246],[[0,-1,-1,0,-1,-4],3246],[[0,-1,-1,0,3,6],3980],[[0,-1,-1,0,7,1],3357],[[0,1,-1,-1,5,5],3984],[[1,0,-1,-1,-7,3],3359],[[1,0,-1,-1,-4,9],3172],[[1,0,-1,-1,1,-4],3173],[[1,1,0,-1,-7,5],3246]],"cut":{"stars":[[[-1,0,0,-1,-6,13],[3906]],[[-1,0,1,1,-1,11],[3964,3966,3980]]],"hits":[[-8,16,0],[-8,16,0],[-8,16,0]]}},{"second":[[[-1,-1,0,1,-3,-2],3359],[[-1,-1,0,1,1,8],3932],[[-1,-1,0,1,6,-5],3246],[[-1,-1,1,0,10,-5],3435],[[0,-1,-1,0,-6,9],3246],[[0,-1,-1,0,-1,-4],3246],[[0,-1,-1,0,3,6],3980],[[0,-1,-1,0,7,1],3357],[[0,1,-1,-1,5,5],3984],[[1,0,-1,-1,-7,3],3359],[[1,0,-1,-1,-4,9],3173],[[1,0,-1,-1,1,-4],3173],[[1,1,0,-1,-7,5],3246]],"cut":{"stars":[[[-1,-1,0,1,-8,11],[3359,3360]],[[0,1,1,0,-9,7],[3172,3173]]],"hits":[[-14,10,0],[-14,10,0],[-14,10,0],[-14,10,0]]}}]}]},{"id":3975,"choices":[{"neighbors":[[34,3173],[53,3435],[72,3246],[75,3435],[87,3359]],"leaves":[{"second":[[[-1,-1,1,0,-4,2],3246],[[-1,-1,1,0,2,5],3173],[[-1,-1,1,0,9,-3],3357],[[-1,0,0,-1,-4,0],3359],[[-1,0,0,-1,1,-4],3975],[[0,-1,-1,0,6,3],3435],[[0,-1,1,1,-3,-5],3359],[[0,1,-1,-1,-5,7],3172],[[0,1,-1,-1,3,-6],3173],[[1,0,0,1,5,-4],3359],[[1,1,-1,0,-3,7],3246],[[1,1,-1,0,5,-6],3246]],"cut":{"stars":[[[1,0,0,1,-3,9],[]]],"hits":[]}},{"second":[[[-1,-1,1,0,-4,2],3246],[[-1,-1,1,0,2,5],3173],[[-1,-1,1,0,9,-3],3357],[[-1,0,0,-1,-4,0],3359],[[-1,0,0,-1,1,-4],3975],[[0,-1,-1,0,6,3],3435],[[0,-1,1,1,-3,-5],3359],[[0,1,-1,-1,-5,7],3173],[[0,1,-1,-1,3,-6],3173],[[1,0,0,1,5,-4],3359],[[1,1,-1,0,-3,7],3246],[[1,1,-1,0,5,-6],3246]],"cut":{"stars":[[[1,0,0,1,-3,9],[]]],"hits":[]}},{"second":[[[-1,-1,1,0,-4,2],3246],[[-1,-1,1,0,2,5],3173],[[-1,-1,1,0,9,-3],3359],[[-1,0,0,-1,-4,0],3359],[[-1,0,0,-1,1,-4],3975],[[0,-1,-1,0,6,3],3435],[[0,-1,1,1,-3,-5],3359],[[0,1,-1,-1,-5,7],3172],[[0,1,-1,-1,3,-6],3173],[[1,0,0,1,5,-4],3359],[[1,1,-1,0,-3,7],3246],[[1,1,-1,0,5,-6],3246]],"cut":{"stars":[[[1,0,0,1,-3,9],[]]],"hits":[]}},{"second":[[[-1,-1,1,0,-4,2],3246],[[-1,-1,1,0,2,5],3173],[[-1,-1,1,0,9,-3],3359],[[-1,0,0,-1,-4,0],3359],[[-1,0,0,-1,1,-4],3975],[[0,-1,-1,0,6,3],3435],[[0,-1,1,1,-3,-5],3359],[[0,1,-1,-1,-5,7],3173],[[0,1,-1,-1,3,-6],3173],[[1,0,0,1,5,-4],3359],[[1,1,-1,0,-3,7],3246],[[1,1,-1,0,5,-6],3246]],"cut":{"stars":[[[1,0,0,1,-3,9],[]]],"hits":[]}}]}]},{"id":3984,"choices":[{"neighbors":[[44,3357],[55,2019],[69,3984],[75,3980],[82,3357],[88,3359]],"leaves":[{"second":[[[-1,-1,0,1,0,7],2019],[[-1,-1,0,1,6,-5],3246],[[-1,-1,1,0,10,-5],3435],[[-1,0,1,1,-3,-3],354],[[0,-1,-1,0,3,6],403],[[0,-1,-1,0,7,1],3357],[[0,-1,1,1,-4,0],3984],[[0,1,-1,-1,5,5],3984],[[0,1,1,0,-6,4],3357],[[1,0,-1,-1,-5,8],3357],[[1,0,-1,-1,1,-4],354]],"cut":{"stars":[[[0,-1,-1,0,-7,2],[]]],"hits":[]}},{"second":[[[-1,-1,0,1,0,7],3980],[[-1,-1,0,1,6,-5],3246],[[-1,-1,1,0,10,-5],3435],[[-1,0,1,1,-3,-3],354],[[0,-1,-1,0,3,6],2008],[[0,-1,-1,0,7,1],3359],[[0,-1,1,1,-4,0],3984],[[0,1,-1,-1,5,5],3435],[[0,1,1,0,-6,4],3357],[[1,0,-1,-1,-5,8],3359],[[1,0,-1,-1,1,-4],354]],"cut":{"stars":[[[0,-1,-1,0,-7,2],[]]],"hits":[]}},{"second":[[[-1,-1,0,1,0,7],3980],[[-1,-1,0,1,6,-5],3246],[[-1,-1,1,0,10,-5],3435],[[-1,0,1,1,-3,-3],354],[[0,-1,-1,0,3,6],2019],[[0,-1,-1,0,7,1],3357],[[0,-1,1,1,-4,0],3984],[[0,1,-1,-1,5,5],3984],[[0,1,1,0,-6,4],3357],[[1,0,-1,-1,-5,8],3359],[[1,0,-1,-1,1,-4],354]],"cut":{"stars":[[[0,-1,-1,0,-7,2],[]]],"hits":[]}}]}]}]},"slides":[{"vertex":[-2,1],"trials":[[[-1,-1,0,1,-3,1],0,22,[-5,0,0]],[[-1,-1,0,1,-2,2],0,36,[-5,4,1]],[[-1,-1,1,0,-3,3],0,36,[-5,4,1]],[[-1,-1,1,0,-2,1],0,22,[-5,0,1]],[[-1,0,0,-1,-4,3],0,22,[-5,0,1]],[[-1,0,0,-1,-3,4],0,36,[-5,4,1]],[[-1,0,1,1,-4,2],0,36,[-5,4,1]],[[-1,0,1,1,-3,0],0,22,[-5,0,1]],[[0,-1,-1,0,-3,3],0,36,[-5,4,1]],[[0,-1,-1,0,-3,4],0,36,[-5,4,1]],[[0,-1,-1,0,-2,1],0,22,[-5,0,1]],[[0,-1,1,1,-3,0],0,22,[-5,-1,1]],[[0,-1,1,1,-3,1],0,22,[-5,0,1]],[[0,-1,1,1,-2,2],0,36,[-5,4,1]],[[0,1,-1,-1,-5,4],0,36,[-5,4,1]],[[0,1,-1,-1,-4,2],0,22,[-5,-1,1]],[[0,1,-1,-1,-2,4],0,36,[-3,3,1]],[[0,1,1,0,-5,2],0,22,[-5,0,1]],[[0,1,1,0,-4,3],0,36,[-5,4,1]],[[0,1,1,0,-2,-1],0,22,[-3,-1,1]],[[1,0,-1,-1,-5,4],1,22,[-5,0,0]],[[1,0,-1,-1,-3,4],0,36,[-5,4,1]],[[1,0,0,1,-5,2],1,22,[-5,0,1]],[[1,0,0,1,-3,0],0,22,[-5,0,1]],[[1,1,-1,0,-5,2],0,22,[-5,0,1]],[[1,1,-1,0,-4,3],0,22,[-2,0,0]],[[1,1,0,-1,-5,4],0,36,[-5,4,1]],[[1,1,0,-1,-4,2],0,22,[-5,0,1]]]},{"vertex":[-2,2],"trials":[[[-1,-1,0,1,-3,2],1,22,[-5,0,0]],[[-1,-1,0,1,-2,3],0,36,[-5,4,1]],[[-1,-1,1,0,-3,4],0,36,[-5,4,1]],[[-1,-1,1,0,-2,2],0,22,[-2,0,0]],[[-1,0,0,-1,-4,4],1,22,[-5,0,1]],[[-1,0,0,-1,-3,5],0,36,[-5,4,1]],[[-1,0,1,1,-4,3],0,36,[-5,4,1]],[[-1,0,1,1,-3,1],0,22,[-2,0,0]],[[0,-1,-1,0,-3,4],0,36,[-5,4,1]],[[0,-1,-1,0,-3,5],0,36,[-5,4,1]],[[0,-1,-1,0,-2,2],0,22,[-2,-1,0]],[[0,-1,1,1,-3,1],0,22,[-5,0,1]],[[0,-1,1,1,-3,2],0,36,[-3,3,1]],[[0,-1,1,1,-2,3],0,36,[-5,4,1]],[[0,1,-1,-1,-5,5],0,36,[-5,4,1]],[[0,1,-1,-1,-4,3],0,22,[-5,0,1]],[[0,1,-1,-1,-2,5],0,36,[-3,3,1]],[[0,1,1,0,-5,3],1,22,[-5,0,1]],[[0,1,1,0,-4,4],0,36,[-5,4,1]],[[0,1,1,0,-2,0],0,22,[-2,-2,1]],[[1,0,-1,-1,-5,5],0,36,[-5,4,1]],[[1,0,-1,-1,-3,5],0,36,[-5,4,1]],[[1,0,0,1,-5,3],0,36,[-5,4,1]],[[1,0,0,1,-3,1],0,22,[-2,0,0]],[[1,1,-1,0,-5,3],1,22,[-5,0,1]],[[1,1,-1,0,-4,4],0,36,[-5,4,1]],[[1,1,0,-1,-5,5],0,36,[-5,4,1]],[[1,1,0,-1,-4,3],0,22,[-2,0,0]]]}],"witness":[{"shape":[[-2,0,1],[-2,1,0],[-2,1,1],[-1,0,0],[-1,0,1],[-1,1,0],[-1,1,1],[-1,2,0],[-1,2,1],[0,-1,1],[0,0,0],[0,0,1],[0,1,0],[0,1,1],[0,2,0],[1,-1,0],[1,-1,1],[1,0,0],[2,-1,0],[2,-1,1]],"layers":[[[1,0,0,1,0,0]],[[-1,-1,1,0,5,-4],[-1,0,0,-1,2,3],[-1,0,1,1,-2,-2],[0,-1,1,1,-2,2],[0,1,-1,-1,4,1],[1,1,-1,0,0,-2]],[[-1,-1,1,0,-4,2],[-1,-1,1,0,-3,-3],[-1,0,0,-1,5,-6],[0,-1,1,1,7,-4],[0,1,-1,-1,-5,7],[1,0,-1,-1,-1,-3],[1,0,-1,-1,4,5],[1,0,0,1,-8,1],[1,0,0,1,8,-7],[1,1,-1,0,-3,7],[1,1,-1,0,6,1],[1,1,0,-1,0,6]],[[-1,-1,0,1,-6,-2],[-1,-1,0,1,-4,-6],[-1,-1,0,1,0,-8],[-1,-1,0,1,3,-8],[-1,-1,0,1,9,4],[-1,0,0,-1,10,2],[-1,0,0,-1,12,-9],[-1,0,1,1,5,5],[0,-1,-1,0,-7,8],[0,-1,-1,0,-4,12],[0,-1,-1,0,5,-10],[0,-1,-1,0,9,-9],[0,-1,1,1,-5,8],[0,-1,1,1,11,-3],[0,1,-1,-1,-9,6],[0,1,-1,-1,12,-6],[0,1,1,0,9,-5],[1,0,0,1,-1,8],[1,1,-1,0,6,-11],[1,1,0,-1,-12,3]]]},{"shape":[[-2,0,1],[-2,1,0],[-2,1,1],[-1,0,0],[-1,0,1],[-1,1,0],[-1,1,1],[-1,2,0],[-1,2,1],[0,-1,1],[0,0,0],[0,0,1],[0,1,0],[0,1,1],[0,2,0],[1,-1,0],[1,-1,1],[1,0,0],[2,-1,0],[2,-1,1]],"layers":[[[1,0,0,1,0,0]],[[-1,-1,0,1,0,-2],[-1,0,0,-1,2,3],[0,-1,1,1,-2,2],[0,1,-1,-1,4,1],[1,1,0,-1,1,-2]],[[-1,-1,1,0,-4,2],[-1,-1,1,0,2,5],[-1,-1,1,0,9,-3],[-1,0,0,-1,-4,0],[-1,0,0,-1,1,-4],[0,-1,-1,0,6,3],[0,-1,1,1,-3,-5],[0,1,-1,-1,-5,7],[0,1,-1,-1,3,-6],[1,0,0,1,5,-4],[1,1,-1,0,-3,7],[1,1,-1,0,5,-6]],[[-1,-1,0,1,-6,-2],[-1,-1,1,0,4,-11],[-1,-1,1,0,10,-8],[-1,0,0,-1,10,-10],[-1,0,1,1,11,-7],[0,-1,1,1,4,5],[0,-1,1,1,6,-11],[0,1,-1,-1,-7,-4],[0,1,-1,-1,-4,-7],[0,1,-1,-1,1,10],[0,1,-1,-1,8,2],[0,1,1,0,-8,8],[0,1,1,0,6,4],[1,0,-1,-1,-10,3],[1,0,-1,-1,10,-1],[1,0,0,1,-9,6],[1,0,0,1,-3,9],[1,0,0,1,-1,-7],[1,1,-1,0,-9,4],[1,1,0,-1,-7,11]]]}]}</script>
+<script>
+"use strict";
+// Only integer decisions. A cell is the axial triple [x,y,k]. A placement
+// is an integer matrix in D6 followed by a translation. No JS coercions
+// from file strings are used for physical poses.
+function certify20(E) {
+  const key = x => JSON.stringify(x);
+  const demand = (p,msg) => { if (!p) throw Error(msg); };
+  const equal = (a,b,msg) => demand(key(a)===key(b),msg);
+  const cmp = (a,b) => {
+    for (let i=0;i<Math.min(a.length,b.length);i++) {
+      const c = Array.isArray(a[i])?cmp(a[i],b[i]):a[i]-b[i];
+      if (c) return c;
+    }
+    return a.length-b.length;
+  };
+  const ints = (a,n) => Array.isArray(a) && a.length===n && a.every(Number.isSafeInteger);
+  const D=[[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]], I=[1,0,0,1,0,0];
+  const group = D.flatMap(([x,y],i)=>[1,5].map(j=>[x,D[(i+j)%6][0],y,D[(i+j)%6][1],0,0]));
+  const checkPose = g => demand(ints(g,6) && group.some(s=>s.slice(0,4).every((a,i)=>a===g[i])) && Math.abs(g[4])+Math.abs(g[5])<200,'Matrix or translation');
+  const lin=([a,b,c,d],[x,y])=>[a*x+b*y,c*x+d*y];
+  const apply=(g,p)=>{const [x,y]=lin(g,p);return [x+g[4],y+g[5]]};
+  function mul(g,h) {
+    const [a,c]=lin(g,[h[0],h[2]]),[b,d]=lin(g,[h[1],h[3]]);
+    return [a,b,c,d,...apply(g,h.slice(4))];
+  }
+  const inv = ([a,b,c,d,x,y]) => {
+    const e=a*d-b*c,f=[d*e,-b*e,-c*e,a*e];
+    return [...f,...lin(f,[-x,-y])];
+  };
+  function tri([x,y,k]) {
+    const a=[x+k,y+k],b=[x+1,y],c=[x,y+1];
+    return k?[a,c,b]:[a,b,c];
+  }
+  function transform(g,[x,y,s]) {
+    const [a,b]=lin(g,[3*x+s+1,3*y+s+1]);
+    const u=Math.floor(a/3), v=Math.floor(b/3), f=a-3*u-1;
+    demand((f===1||f===0)&&b-3*v===f+1,'Centroid polarity');
+    return [u+g[4],v+g[5],f];
+  }
+  function perimeter(cells) {
+    const edges=new Map();
+    for (const t of cells) {
+      const V=tri(t);
+      for (let i=0;i<3;i++) {
+        const p=V[i],q=V[(i+1)%3];
+        if (!edges.delete(key([q,p]))) edges.set(key([p,q]),[p,q]);
+      }
+    }
+    return Array.from(edges.values());
+  }
+  function halo(X) {
+    const T=new Set(X.map(key)), H=new Map();
+    for(const t of X) for(const [a,b] of tri(t)) {
+      for(const u of [[a,b,0],[a-1,b-1,1],[a-1,b,0],[a,b-1,0],[a-1,b,1],[a,b-1,1]])
+        if (!T.has(key(u))) H.set(key(u),u);
+    }
+    return H;
+  }
+  const id=E.identity, C=E.cut;
+  const f=id.source_pairs.trim().split(/\s+/).map(Number);
+  demand(ints(f,40) && f.every(x=>Math.abs(x)<50),'Source row');
+  const P=[];
+  for(let i=0;i<f.length;i+=2) {
+    const x=Math.floor(f[i]/3),y=Math.floor(f[i+1]/3),k=f[i]-3*x;
+    demand((k===0||k===1) && k===f[i+1]-3*y,'Source encoding');
+    P.push([x,y,k]);
+  }
+  P.sort(cmp);
+  equal(P,id.source_frame.shape,'Source geometry');
+  demand(id.source_frame.id==='20-15'&&id.source_frame.line===15&&id.record_one_based===8,'Index');
+  const cache=new Map();
+  function body(g) {
+    const k=key(g);
+    if (!cache.has(k)) cache.set(k,P.map(t=>transform(g,t)).sort(cmp));
+    return cache.get(k);
+  }
+  const forms=group.map(g=>{
+    const A=body(g),x=Math.min(...A.map(t=>t[0])),y=Math.min(...A.map(t=>t[1]));
+    return A.map(([a,b,k])=>[a-x,b-y,k]);
+  });
+  demand(new Set(forms.map(key)).size===12,'Trivial stabilizer');
+  equal(forms.sort(cmp)[0],id.canonical_triples,'Canonical coordinates');
+  checkPose(id.canonical_vertex_map);
+  equal(body(id.canonical_vertex_map),id.canonical_triples,'Canonical map');
+  const H=halo(P);
+  // Pose enumeration by every same-polarity face alignment.
+  function candidates(Q) {
+    const U=halo(Q),T=new Set(Q.map(key)),poses=new Map(),seen=new Set();
+    for (const g of group) {
+      const B=Q.map(t=>transform(g,t));
+      for (const [x,y,k] of B) for (const [a,b,s] of U.values()) if (k===s) {
+        const h=[...g.slice(0,4),a-x,b-y],j=key(h);
+        if (seen.has(j)) continue;
+        seen.add(j);
+        const A=B.map(([u,v,t])=>[u+h[4],v+h[5],t]).sort(cmp);
+        if (!A.some(t=>T.has(key(t)))) poses.set(key(A),{g:h,T:A});
+      }
+    }
+    return Array.from(poses.values()).sort((a,b)=>cmp(a.T,b.T));
+  }
+  // Include a free three-sector wedge in every possible position.
+  function angular() {
+    const poses=candidates(P),n=poses.length;
+    demand(n===332&&n===C.raw,'Raw contacts');
+    const hits=[],rows=[],byCell=new Map(),tokens=[];
+    const V=Array.from(new Set(P.flatMap(tri).map(key)),s=>JSON.parse(s)).sort(cmp);
+    for (const [x,y] of V) {
+      const fan=[];
+      for (let i=0;i<6;i++) {
+        const p=D[i],q=D[(i+1)%6];
+        const t=key([x+Math.min(0,p[0],q[0]),y+Math.min(0,p[1],q[1]),i%2]);
+        if (!H.has(t)) {fan.push(-1);continue;}
+        const index=rows.length;
+        rows.push([]);fan.push(index);
+        if (!byCell.has(t)) byCell.set(t,[]);
+        byCell.get(t).push(index);
+      }
+      for (let j=0;j<6;j++) {
+        const cells=[fan[j],fan[(j+1)%6],fan[(j+2)%6]];
+        if (!cells.includes(-1))tokens.push({v:[[x,y],j],cells});
+      }
+    }
+    for (const p of poses) hits.push(p.T.flatMap(t=>byCell.get(key(t))||[]));
+    for (const t of tokens) hits.push(t.cells);
+    hits.forEach((B,i)=>B.forEach(j=>rows[j].push(i)));
+    const occupied=new Map(),clash=hits.map(()=>new Set());
+    for (let i=0;i<n;i++) for (const t of poses[i].T) {
+      const z=key(t);if (!occupied.has(z))occupied.set(z,[]);
+      occupied.get(z).push(i);
+    }
+    for(const L of [...rows,...occupied.values()])for(const i of L)for(const j of L)clash[i].add(j);
+    const used=new Uint8Array(rows.length),blocked=new Uint16Array(hits.length),stack=[],raw=[];
+    function visit(rem) {
+      if (!rem) {raw.push(stack.slice().sort((a,b)=>a-b));return;}
+      let best=Infinity,Y;
+      for(let j=0;j<rows.length;j++)if (!used[j]) {
+        let size=0;for(const i of rows[j])if (!blocked[i]&&++size>=best) break;
+        if (size===0) return;
+        if (size<best){best=size;Y=rows[j];}
+      }
+      for (const i of Y) if(!blocked[i]) {
+        stack.push(i);
+        for(const j of hits[i])used[j]=1;
+        for(const j of clash[i])blocked[j]++;
+        visit(rem-hits[i].length);
+        for(const j of clash[i])blocked[j]--;
+        for(const j of hits[i])used[j]=0;
+        stack.pop();
+      }
+    }
+    visit(rows.length);
+    raw.sort((a,b)=>(+(a[a.length-1]>=n))-(+(b[b.length-1]>=n))||cmp(a,b));
+    const support=Array.from(new Set(raw.flat().filter(x=>x<n))).sort((a,b)=>a-b);
+    const F=support.map(i=>poses[i].g),S=raw.map(L=>L.filter(i=>i<n).map(i=>support.indexOf(i)));
+    const extra=raw.map(L=>L.filter(i=>i>=n).map(i=>tokens[i-n].v));
+    equal(F,C.poses,'Physical pose order');
+    demand(F.length===90&&S.length===4000&&extra.findIndex(q=>q.length)===C.first&&C.first===3998,'Stars');
+    demand(C.slip.length===2,'Slips');
+    C.slip.forEach((q,j)=>{
+      equal(q.body,S[3998+j],'Slip bodies');
+      equal(q.flat,extra[3998+j],'Slip wedges');
+      equal(q.flat,[[[-2,1],1],[[-2,2],1]],'Flat direction');
+      demand(q.body.includes(22)&&q.body.includes(36),'Required blockers');
+    });
+    return {F,S,rows:rows.length};
+  }
+  const {F,S,rows}=angular();
+  function slides() {
+    const rings=perimeter(P);
+    demand(rings.length===14,'Perimeter');
+    equal(E.slides.map(v=>v.vertex),[[-2,1],[-2,2]],'Slip vertices');
+    for(const item of E.slides){
+      const [x,y]=item.vertex, motions=new Set();
+      for (const [a,b]of rings)for (const g of group) {
+        let p=lin(g,a),q=lin(g,b);
+        if(g[0]*g[3]-g[1]*g[2]<0)[p,q]=[q,p];
+        if(q[0]===p[0]&&q[1]===p[1]+1)motions.add(key([...g.slice(0,4),x-p[0],y-p[1]]));
+      }
+      demand(motions.size===28,'Edge placements');
+      for(const [g,k,j,t]of item.trials){
+        demand(motions.delete(key(g))&&[0,1].includes(k)&&[22,36].includes(j),'Test coverage');
+        const f=g.slice();f[5]-=k;
+        for(const m of [f,F[j]])demand(body(m).some(z=>cmp(z,t)===0)&&ints(t,3),'Slide triangle');
+      }
+      demand(!motions.size,'Missing open interval');
+    }
+  }
+  slides();
+
+  // Rebuild compatibility masks from real footprints alone. A token
+  // contributes no body to this necessary relaxation.
+  const one=i=>1n<<BigInt(i),all=one(S.length)-1n;
+  const by=F.map(()=>0n);
+  S.forEach((L,i)=>L.forEach(p=>by[p]|=one(i)));
+  const ids=new Map(F.map((g,i)=>[key(g),i])),occ=new Map(),restrict=new Map([[key(I),all]]);
+  F.forEach((g,q)=>{
+    restrict.set(key(g),by[q]);
+    for (const t of body(g))occ.set(key(t),(occ.get(key(t))||0n)|by[q]);
+  });
+  const middle=new Set(P.map(key));
+  function allowed(g) {
+    const z=key(g);
+    if(restrict.has(z))return restrict.get(z);
+    let mask=all;
+    for(const t of body(g)) {
+      const k=key(t);
+      if(H.has(k)||middle.has(k)){mask=0n;break;}
+      mask&=~(occ.get(k)||0n);
+    }
+    restrict.set(z,mask);return mask;
+  }
+  function indices(z) {
+    const A=[];
+    while(z){let u=z&-z;A.push(u.toString(2).length-1);z-=u;}
+    return A;
+  }
+  function size(z) {
+    let i=0;while(z){z&=z-1n;i++;}return i;
+  }
+  function menu(g,W,m) {
+    const h=inv(g);
+    for (const t of W.values()) {
+      m&=allowed(mul(h,t));
+      if (!m) break;
+    }
+    return m;
+  }
+  function star(g,j) {
+    const A=new Map([[key(g),g]]);
+    for (const p of S[j]){const h=mul(g,F[p]);A.set(key(h),h);}
+    return A;
+  }
+  function pack(W,centers,live,receive) {
+    // A callback returning true stops on the first extension. Enumeration
+    // callbacks always return false. No node or time cap.
+    function dfs(B,todo,set) {
+      if (!todo.length)return receive(set.slice().sort(cmp),B);
+      let chosen,rank=Infinity;
+      for (const entry of todo) {
+        const r=size(entry.z);
+        if (r<rank||r===rank&&cmp(entry.g,chosen.g)<0){rank=r;chosen=entry;}
+      }
+      for (const i of indices(chosen.z)) {
+        const T=star(chosen.g,i);
+        const next=[];
+        let possible=true;
+        for (const e of todo)if (e!==chosen) {
+          const z=menu(e.g,T,e.z);
+          if (!z){possible=false;break;}
+          next.push({g:e.g,z});
+        }
+        if (possible) {
+          set.push([chosen.g,i]);
+          if (dfs(new Map([...B,...T]),next,set))return true;
+          set.pop();
+        }
+      }
+      return false;
+    }
+    const pending=[];
+    for(const g of centers) {
+      const z=menu(g,W,live);if (!z)return false;
+      pending.push({g,z});
+    }
+    return dfs(W,pending,[]);
+  }
+  const extend=(i,V,cb)=>pack(star(I,i),S[i].map(q=>F[q]),V,(labels,b)=>
+     cb(labels.map(([g,j])=>[ids.get(key(g)),j]).sort(cmp),b));
+  const L=[all];
+  demand(C.levels.length===5,'Depth count');
+  for(const level of C.levels){
+    const prev=L[L.length-1];
+    const keep=indices(prev).filter(i=>extend(i,prev,()=>true));
+    equal(keep,level,'Joint survival');
+    L.push(keep.reduce((v,i)=>v|one(i),0n));
+  }
+  equal(L.map(size),[4000,31,11,7,5,5],'Joint sizes');
+  for(const [j,st]of C.slip.entries()) {
+    equal(S[j+3998].filter(q=>menu(F[q],star(I,j+3998),all)===0n),st.dead,'Neighbor support');
+  }
+  const steady=[];
+  for(const i of indices(L[5]))extend(i,L[5],a=>{steady.push([i,a]);return false;});
+  equal(steady.sort(cmp),C.steady,'Fixed point');
+  equal(C.paths,[[71,72],[87,87]],'Two paths');demand(C.target===83,'Target');
+  C.paths.forEach(([a,b])=>equal(mul(F[a],F[b]),F[83],'Same placement'));
+  // A separate rigid-copy test on the doubled lattice, derived directly
+  // from the unit tile. Contacts occupy one or more entire halo faces.
+  function checkHalf() {
+    const Q=P.flatMap(([x,y,k])=>[[2*x,2*y+1,k],[2*x+1,2*y,k],[2*x+k,2*y+k,k],[2*x+k,2*y+k,1-k]]);
+    const outside=halo(Q),poses=candidates(Q);
+    demand(Q.length===80&&outside.size===62&&poses.length===664,'Half-grid inputs');
+    const rows=new Map(Array.from(outside.keys(),t=>[t,[]])),cols=new Map();
+    const conflict=poses.map(()=>new Set());
+    poses.forEach(({T},i)=>{
+      for (const t of T) {
+        const p=key(t);
+        if (!cols.has(p))cols.set(p,[]);
+        cols.get(p).push(i);
+        if (rows.has(p))rows.get(p).push(i);
+      }
+    });
+    for (const L of cols.values())for (const i of L)for (const j of L)conflict[i].add(j);
+    const targets=Array.from(rows.keys()),options=Array.from(rows.values());
+    const hits=poses.map(({T})=>T.map(t=>targets.indexOf(key(t))).filter(i=>i>=0));
+    const busy=new Uint16Array(poses.length),used=new Uint8Array(targets.length),path=[],leaves=[];
+    function solve(left) {
+      if(!left) {
+        const v=path.map(i=>{
+          const [a,b,c,d,x,y]=poses[i].g;
+          demand(!(x%2||y%2),'A shifted neighbor');
+          const j=ids.get(key([a,b,c,d,x/2,y/2]));demand(j!==undefined,'Half-grid pose');return j;
+        });
+        leaves.push(v.sort((a,b)=>a-b));return;
+      }
+      let best=Infinity,choices;
+      for(let i=0;i<options.length;i++)if(!used[i]){
+        let c=0;
+        for (const q of options[i])if(!busy[q]&&++c>=best)break;
+        if (!c)return;
+        if (c<best){best=c;choices=options[i];if (c===1)break;}
+      }
+      for (const q of choices)if (!busy[q]) {
+        path.push(q);
+        for (const t of hits[q])used[t]=1;
+        for (const j of conflict[q])busy[j]++;
+        solve(left-hits[q].length);
+        for (const j of conflict[q])busy[j]--;
+        for (const t of hits[q])used[t]=0;
+        path.pop();
+      }
+    }
+    solve(targets.length);
+    equal(leaves.sort(cmp),S.slice(0,3998),'Identical physical stars');
+  }
+  checkHalf();
+  // Two paths in the fixed set terminate at the same physical body but
+  // impose disjoint lists of possible star labels.
+  const fail=new Set();
+  function step(list,q) {
+    const next=new Set();
+    for(const [i,choices]of steady)if (list.has(i))for(const [j,v]of choices)if(j===q)next.add(v);
+    return next;
+  }
+  for(const i of [3173,3246]){
+    const [u,v]=C.paths.map(([p,q])=>step(step(new Set([i]),p),q));
+    demand(u.size>0&&v.size>0&&![...u].some(t=>v.has(t)),'No common continuation');
+    fail.add(i);
+  }
+  for(const [i,e]of steady)demand(fail.has(i)||e.some(([p,j])=>fail.has(j)),'Closure of failed states');
+
+  function verifyLayers(layers) {
+    equal(layers[0],[I],'Fixed root');
+    const occupied=new Map(),V=new Map();
+    let gap=null;
+    for (const A of layers){
+      demand(A.length>0,'Nonempty layer');
+      for(const g of A) {
+        checkPose(g);
+        if (gap) demand(body(g).some(t=>gap.has(key(t))),'Predecessor contact');
+        for(const t of body(g)) {
+          demand(!occupied.has(key(t)),'Overlap');
+          occupied.set(key(t),t);
+          for(const p of tri(t))V.set(key(p),p);
+        }
+      }
+      if (gap) for(const t of gap.keys()) demand(occupied.has(t),'Whole halo');
+      const edges=perimeter(occupied.values());
+      const B=new Map(edges.map(([p,q])=>[key(p),key(q)]));
+      demand(B.size===edges.length&&2*V.size===2+occupied.size+edges.length,'Disk Euler or pinch');
+      const p=B.keys().next().value;
+      let q=p;
+      do {const next=B.get(q); demand(B.delete(q),'Boundary cycle');q=next;}while(q!==p);
+      demand(!B.size,'Second boundary');
+      gap=halo(Array.from(occupied.values()));
+    }
+    return layers.map(a=>a.length);
+  }
+  for (let j=0;j<2;j++){
+    const rec=E.witness[j];
+    equal(rec.shape.slice().sort(cmp),P,'Witness source');
+    equal(verifyLayers(rec.layers),[1,6-j,12,20],'Witness size');
+    equal(rec.layers[1].map(g=>ids.get(key(g))).sort((a,b)=>a-b),S[j?3975:3173],'Witness root');
+  }
+  equal(C.roots.map(t=>t.id),indices(L[3]),'All root choices');
+  const branches=[],stats={choices:0,prefixes:0,empty:0,pairs:0,products:0};
+  function remainder(A,B) {
+    return Array.from(A.values()).filter(t=>!B.has(key(t))).sort(cmp);
+  }
+  for(const row of C.roots) {
+    const i=row.id,first=star(I,i),choices=new Map();
+    extend(i,L[2],(a,U)=>{demand(!choices.has(key(a)),'Repeated choice');choices.set(key(a),U);return false;});
+    for(const z of row.choices) {
+      const W=choices.get(key(z.neighbors));demand(choices.delete(key(z.neighbors)),'Unlisted choice');
+      const rings=[[I],S[i].map(q=>F[q]).sort(cmp),remainder(W,first)];
+      verifyLayers(rings);
+      const branch={root:i,rank:++stats.choices,assignment:z.neighbors,rings,leaves:[]};
+      branches.push(branch);
+      const pending=new Map();
+      pack(W,rings[2],L[1],(label,T)=>{demand(!pending.has(key(label)),'Duplicate prefix');pending.set(key(label),T);return false;});
+      for(const leaf of z.leaves) {
+        const T=pending.get(key(leaf.second));demand(pending.delete(key(leaf.second)),'Unlisted prefix');
+        const layers=rings.concat([remainder(T,W)]);
+        verifyLayers(layers);
+        const state={prefix:++stats.prefixes,layers,labels:leaf.second,arcs:leaf.cut.stars,clashes:[]};
+        branch.leaves.push(state);
+        for(const [f,menuIDs] of state.arcs) {
+          demand(T.has(key(f))&&!W.has(key(f)),'Frontier center');
+          equal(indices(menu(f,T,all)),menuIDs,'Exact final menu');
+        }
+        const hits=leaf.cut.hits;
+        if(state.arcs.length===1) {
+          stats.empty++;
+          equal(state.arcs[0][1],[],'Empty menu');equal(hits,[],'Empty list');continue;
+        }
+        stats.pairs++;
+        demand(state.arcs.length===2,'Pair cut');
+        const [[a,X],[b,Y]]=state.arcs;
+        demand(X.length*Y.length===hits.length&&hits.length>0,'All products');
+        for(const x of X)for(const y of Y) {
+          const p=hits[state.clashes.length];
+          demand(ints(p,3),'Elementary overlap');
+          function owner(g,j) {
+            const v=Array.from(star(g,j).values()).filter(t=>body(t).some(c=>!cmp(c,p)));
+            demand(v.length===1&&!T.has(key(v[0])),'Collision footprint');
+            return v[0];
+          }
+          const A=owner(a,x),B=owner(b,y);
+          demand(cmp(A,B)!==0,'Distinct bodies');
+          state.clashes.push({x,y,A,B,p});stats.products++;
+        }
+      }
+      demand(!pending.size,'Omitted prefix');
+    }
+    demand(!choices.size,'Omitted choice');
+  }
+  equal(stats,{choices:21,prefixes:16,empty:8,pairs:8,products:39},'Obstruction totals');
+  return {stats,P,D,F,S,rows,branches,body,perimeter,tri,apply,mul,verifyLayers};
+}
+if (typeof module!=="undefined"&&module.exports) module.exports=certify20;
+"use strict";
+// Presentation only. All coordinates and branch choices below come from
+// the recomputed result of certify20. Irrational factors only enter the drawing.
+function geometryScenes(G,E) {
+  const shape=G.P, boundary=G.perimeter(shape);
+  const successors=new Map(boundary.map(([a,b])=>[String(a),b]));
+  let p=boundary[0][0];
+  const outline=boundary.map(()=>{const q=p;p=successors.get(String(p));return q;});
+  const bars=E.slides.flatMap(e=>e.trials.map(t=>[e.vertex,...t]));
+  const cuts=G.branches.flatMap(b=>b.leaves.map(q=>({b,q})));
+  const same=(x,y)=>String(x)===String(y);
+  const fmt=x=>'('+x.join(', ')+')';
+  const map=g=>'['+g.join(', ')+']';
+  const counts=R=>R.map(H=>H.length).join(' · ');
+  const plain=[
+    ['root','Center'],['one','First'],['two','Second'],['three','Third']
+  ];
+  function options(view) {
+    if(view==='witness')return ['39 copies · root 3173','38 copies · root 3975'];
+    if(view==='slides')return bars.map(([v,g,k,b],i)=>(i+1)+' · v = '+fmt(v)+' · blocker '+b);
+    if(view==='choices')return G.branches.map(b=>b.rank+' · root '+b.root+' · '+b.leaves.length+' prefixes');
+    return cuts.map(({b,q})=>q.prefix+' · root '+b.root+' · '+(q.clashes.length?q.clashes.length+' collisions':'empty menu'));
+  }
+  function child(view,index) {
+    if(view==='witness')return ['Center only','First corona','Second corona','Third corona'];
+    if(view==='slides')return [];
+    if(view==='choices')return ['Through layer 2',...G.branches[index].leaves.map(q=>'Prefix '+q.prefix+' · '+counts(q.layers))];
+    return cuts[index].q.clashes.map(({x,y},j)=>(j+1)+' · stars '+x+' × '+y);
+  }
+  function render(view,index,sub,phase,width) {
+    const marks=[],detail=[],legend=[];
+    let title,subtitle;
+    function polygon(V,color,line,stroke=1,special='') {
+      marks.push({V,color,line,stroke,special});
+    }
+    function tile(g,color,line='edge',stroke=1,special='') {
+      polygon(outline.map(q=>G.apply(g,q)),color,line,stroke,special);
+    }
+    function circle(v,r) {marks.push({V:[v],radius:r});}
+    function rings(R) {
+      for(let j=R.length-1;j>=0;j--)
+        for(const g of R[j]) tile(g,plain[j][0]);
+      legend.push(...plain.slice(0,R.length));
+    }
+    if(view==='witness'){
+      const R=E.witness[index].layers.slice(0,sub+1);
+      const n=R.flat().length;
+      rings(R);
+      title='Root '+(index?3975:3173)+' · '+n+(n===1?' copy':' copies');
+      subtitle='Layer sizes  '+counts(R);
+      detail.push(['Occupied unit triangles',String(20*n)],['Prefix topology','Every displayed prefix is a disk.']);
+    }else if(view==='choices'){
+      const b=G.branches[index],q=b.leaves[sub-1],R=q?q.layers:b.rings;
+      title='Assignment '+b.rank+' of 21 · root '+b.root;
+      subtitle=q?'Prefix '+q.prefix+' of 16 · layer sizes  '+counts(R):
+        (b.leaves.length?b.leaves.length+' compatible third-layer prefixes':'No compatible assignment of neighborhoods to layer 2');
+      rings(R);
+      detail.push(['First-layer pose → star',b.assignment.map(([g,j])=>g+' → '+j).join('   ')]);
+      if(q)detail.push(['Second-layer labels',q.labels.map(([g,j])=>j).join('  ')]);
+      else detail.push(['Layer sizes',counts(R)]);
+    }else if(view==='slides'){
+      const [v,g,k,j,t]=bars[index],f=g.slice();
+      f[5]-=phase/100;
+      tile([1,0,0,1,0,0],'root');
+      for(const b of [22,36])tile(G.F[b],b===j?'a':'two','edge');
+      tile(f,'moving','bEdge',2,'dash');
+      polygon(G.tri(t),'none','aEdge',1.8);
+      const [x,y,d]=t,z=k-phase/100,r=1-Math.abs(z);
+      const a=x+d,b=y+d+(d?Math.min(0,z):Math.max(0,z)),u=d?-r:r;
+      polygon([[a,b],[a+u,b],[a,b+u]],'alert','ink',0.85);
+      marks.push({V:[v],point:true});
+      legend.push(['root','Center'],['a','Blocker '+j],['moving','Shifted copy'],['alert','Forced overlap']);
+      title='Contact at '+fmt(v)+' · interval '+(index+1)+' of 56';
+      subtitle='The red triangle alone has '+(100*r*r).toFixed(2)+'% of a unit triangle’s area.';
+      detail.push(['Blocker '+j,map(G.F[j])],['At offset zero',map(g)],['Common endpoint triangle',fmt(t)+' at k = '+k],
+        ['All 0 < s < 1','The tile moves by −s(0, 1). The common area is at least (1 − |'+k+' − s|)² unit triangles.']);
+    }else{
+      const {b,q}=cuts[index],a=q.arcs[0],z=q.arcs[1];
+      rings(q.layers);
+      title='Prefix '+q.prefix+' of 16 · assignment '+b.rank+' · root '+b.root;
+      if(z) {
+        const u=q.clashes[sub];
+        tile(a[0],'aTint','aEdge',2.1);
+        tile(z[0],'bTint','bEdge',2.1,'dash');
+        tile(u.A,'a','aEdge',1.8);
+        tile(u.B,'moving','bEdge',1.8,'dash');
+        polygon(G.tri(u.p),'alert','ink',1);
+        const ctr=G.tri(u.p).reduce(([x,y],[r,s])=>[x+r/3,y+s/3],[0,0]);
+        circle(ctr,1.14);
+        legend.splice(0,legend.length,['two','Prefix'],['a','A · solid'],['moving','B · dashed'],['alert','Shared cell']);
+        subtitle='Both proposed copies occupy the unit triangle '+fmt(u.p)+'.';
+        detail.push(['Center A',map(a[0])+'   →   '+a[1].join(', ')],
+                    ['Center B',map(z[0])+'   →   '+z[1].join(', ')],
+                    ['Required by '+u.x,map(u.A)],['Required by '+u.y,map(u.B)]);
+      } else {
+        tile(a[0],'dangerTint','alert',2.6);
+        legend.splice(0,legend.length,['two','Prefix'],['dangerTint','Blocked center']);
+        subtitle='The outlined center has no compatible first neighborhood.';
+        detail.push(['Blocked center',map(a[0])],['Surviving choices','0 of 4,000, including both formal half-plane states.']);
+      }
+    }
+    const xy=([x,y])=>[x+y/2,-Math.sqrt(3)*y/2];
+    const V=marks.flatMap(m=>m.V.map(xy)),xs=V.map(p=>p[0]),ys=V.map(p=>p[1]);
+    const x0=Math.min(...xs),y0=Math.min(...ys),dx=Math.max(...xs)-x0,dy=Math.max(...ys)-y0;
+    const pad=16,s=Math.min((width-2*pad)/dx,485/dy),h=Math.ceil(dy*s+2*pad);
+    const project=p=>{const [x,y]=xy(p);return [width/2+s*(x-x0-dx/2),h/2+s*(y-y0-dy/2)];};
+    const paint=c=>c==='none'?'none':'var(--'+c+')';
+    const pieces=marks.map(m=>{
+      const P=m.V.map(project);
+      if (m.point||m.radius) {
+        const r=m.point?4.5:Math.max(8,m.radius*s);
+        return '<circle cx="'+P[0][0]+'" cy="'+P[0][1]+'" r="'+r+'" stroke="'+paint(m.point?'canvas':'alert')+'" stroke-width="1.6" fill="'+paint(m.point?'ink':'none')+'"/>';
+      }
+      return '<polygon points="'+P.map(q=>q.map(x=>x.toFixed(3)).join(',')).join(' ')+'" stroke-width="'+m.stroke+'" stroke-linejoin="round" fill="'+paint(m.color)+'" stroke="'+paint(m.line)+'"'+(m.special==='dash'?' stroke-dasharray="5 2.8"':'')+'/>';
+    });
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+h+'" viewBox="0 0 '+width+' '+h+'" role="img" aria-label="'+title+'">'+pieces.join('')+'</svg>';
+    return {title,subtitle,svg,marks,legend,detail};
+  }
+  return {options,child,render};
+}
+if(typeof module!=='undefined'&&module.exports)module.exports=geometryScenes;
+"use strict";
+(function showProof(){
+  const root=document.getElementById('inspect20');
+  const $=t=>root.querySelector('#'+t);
+  function failure(err){
+    $('content').hidden=true;
+    $('outcome').textContent='The proof check did not finish.';
+    $('failure').textContent=String(err);$('failure').hidden=false;
+  }
+  try{
+    const evidence=JSON.parse(document.getElementById('records').textContent);
+    const G=certify20(evidence),v=geometryScenes(G,evidence);
+    const buttons=[...root.querySelectorAll('nav button')];
+    const states={witness:[0,3],slides:[0,0],choices:[16,0],cuts:[0,0]};
+    const labels={witness:['Strict patch','Display through'],slides:['Vertex and edge placement',''],choices:['Assignment','Display through'],cuts:['Prefix','Neighborhood pair']};
+    let mode='cuts';
+    const node=(tag,text)=>{const el=document.createElement(tag);if(text)el.textContent=text;return el;};
+    function fill(id,values,index){
+      const el=$(id);el.replaceChildren(...values.map((t,i)=>new Option(t,String(i))));
+      if(values.length)el.selectedIndex=index;
+    }
+    function render(){
+      const w=Math.floor($('plot').getBoundingClientRect().width);
+      if(w<1)return;
+      const [i,j]=states[mode];
+      $('phaseValue').textContent=(Number($('phase').value)/100).toFixed(2);
+      const scene=v.render(mode,i,j,Number($('phase').value),w);
+      $('caption').textContent=scene.title;$('note').textContent=scene.subtitle;
+      $('plot').innerHTML=scene.svg;
+      $('legend').replaceChildren(...scene.legend.map(([color,text])=>{
+        const s=node('span'),box=node('i');
+        box.style.background='var(--'+color+')';s.append(box,text);return s;
+      }));
+      $('detail').replaceChildren(...scene.detail.map(([t,s])=>{
+        const box=node('div');box.append(node('dt',t),node('dd',s));return box;
+      }));
+    }
+    function second(){
+      const [i,j]=states[mode],options=v.child(mode,i);
+      $('subfield').hidden=options.length===0;
+      fill('sub',options,j);render();
+    }
+    function change(value){
+      mode=value;
+      for(const b of buttons)b.setAttribute('aria-pressed',String(mode===b.dataset.mode));
+      $('itemLabel').textContent=labels[mode][0];$('subLabel').textContent=labels[mode][1];
+      $('offset').hidden=mode!=='slides';
+      fill('item',v.options(mode),states[mode][0]);second();
+    }
+    for(const b of buttons)b.addEventListener('click',()=>change(b.dataset.mode));
+    $('item').addEventListener('change',()=>{const st=states[mode];st[0]=$('item').selectedIndex;if(mode!=='witness')st[1]=0;second();});
+    $('sub').addEventListener('change',()=>{states[mode][1]=$('sub').selectedIndex;render();});
+    $('phase').addEventListener('input',render);
+    $('content').hidden=false;
+    $('outcome').textContent='Verified locally · 4,000 angular covers · 56 slide intervals · 8 empty menus · 39 pair collisions';
+    change('cuts');
+    if(typeof ResizeObserver!=='undefined'){
+      let last=0;new ResizeObserver(entries=>{
+        const w=Math.floor(entries[0].contentRect.width);if(w!==last){last=w;render();}
+      }).observe($('plot'));
+    }else window.addEventListener('resize',render);
+  }catch(err){failure(err);}
+})();
+</script>
+</body>
+</html>

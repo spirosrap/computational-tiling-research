@@ -1,0 +1,24 @@
+PASS SHA-256 38
+15-93 [1, 6, 12] [1, 6, 14] shifted 1 raw 300 600 stars 2 trials 47
+17-125 [1, 8, 14] [1, 8, 14] shifted 1 raw 330 660 stars 1 trials 43
+20-205 [1, 8, 15] [1, 8, 15] shifted 2 raw 232 464 stars 4 trials 74
+20-273 [1, 6, 17] [1, 6, 17] shifted 1 raw 404 808 stars 3 trials 4948
+22-33 [1, 5, 12] [1, 5, 12] shifted 2 raw 423 846 stars 1 trials 245
+24-129 [1, 5, 15] [1, 5, 16] shifted 2 raw 426 852 stars 2 trials 52
+PASS six registered and arbitrary classifications
+15-93 [(1, 30, 1), (6, 78, 1), (12, 178, 1)] [(1, 30, 1), (6, 78, 1), (14, 210, 7)]
+17-125 [(1, 30, 1), (8, 122, 1), (14, 194, 1)] [(1, 30, 1), (8, 122, 1), (14, 201, 3)]
+20-205 [(1, 44, 1), (8, 180, 1), (15, 280, 1)] [(1, 44, 1), (8, 180, 1), (15, 278, 3)]
+20-273 [(1, 36, 1), (6, 120, 1), (17, 300, 1)] [(1, 36, 1), (6, 120, 1), (17, 287, 3)]
+22-33 [(1, 40, 1), (5, 104, 1), (12, 272, 1)] [(1, 40, 1), (5, 104, 1), (12, 270, 5)]
+24-129 [(1, 40, 1), (5, 112, 1), (15, 340, 1)] [(1, 40, 1), (5, 112, 1), (16, 350, 5)]
+PASS projection intervals and exposed edges
+15-93 viable [0] blocked [1] groups [[1]] clauses 21
+17-125 viable [0] blocked [] groups [[1]] clauses 20
+20-205 viable [0, 1] blocked [2, 3] groups [[4], [4]] clauses 60
+20-273 viable [2] blocked [0, 1] groups [[2]] clauses 91
+22-33 viable [0] blocked [] groups [[1]] clauses 30
+24-129 viable [1] blocked [0] groups [[2, 2]] clauses 56
+PASS necessary nonintegral contacts and sharp minima
+PASS 78 corruptions {'line': 6, 'label': 6, 'missing shifted contact': 6, 'exposed edge': 6, 'duplicate': 6, 'distortion': 6, 'holes as strict': 6, 'strict as actual holes': 6, 'omitted unit pose': 6, 'missing alternative': 6, 'missing doubled arc': 6, 'illegal isometry': 6, 'no saturated pivot': 6}
+PASS GapCases

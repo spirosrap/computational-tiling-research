@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this research notebook, please cite the precise release and the original sources identified in its README."
+title: "Computational Tiling Research"
+type: software
+authors:
+  - family-names: Raptis
+    given-names: Spiros
+version: "0.1.0"
+date-released: 2026-12-29
+abstract: "AI-assisted computational research in planar tilings, with exact witnesses and reproducible finite geometric exclusions. External peer review and historical priority remain open."

@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+/experiments/DepthTwo/source/
+/experiments/DepthTwo/six/source/
+/experiments/GapCases/source/
+.verify.*/
+build.*/
+.check.*/
+.DS_Store

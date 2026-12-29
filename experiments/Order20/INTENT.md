@@ -1,0 +1,3 @@
+# The entire order range through the comparator
+
+Investigate all nonempty finite edge-connected unions of at most twenty triangular lattice faces, free up to plane congruence, without a span limit or a restriction on acute corners. Use all Euclidean isometries in every negative claim. Separate prototiles with a bounded complementary component by a geometric argument. For simple disks, seek either explicit period witnesses or a necessary-condition exclusion by five layers. Resolve the high cases individually if possible, including the distinction between strict and outer-hole fourth layers for 10-103. The finite target and existing controls were chosen before enumerating this order range. No timeout implies impossibility.

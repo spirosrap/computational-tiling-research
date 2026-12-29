@@ -1,0 +1,60 @@
+3.14.5 (main, May 10 2026, 10:21:34) [Clang 21.0.0 (clang-2100.0.123.102)]
+PASS SHA256SUMS 55 SHA-256 records
+Checking corruptions, revised periods, witnesses and all exceptional shapes
+PASS 205 stale period examples rejected, 201 replacements verified, 4 excluded twice, 4 positive half-grid controls
+PASS 34 additional negative controls
+PASS 15-167 P_403133314311333 2 3 [[1, 5, 12, 25]] []
+PASS 17-285 P_403240431331341 2 3 [[1, 5, 10, 18]] []
+PASS 13-71 P_403403404304142 3 3 [[1, 6, 12, 19]] [0, 11, 2, 0]
+PASS 10-103 P_403403414133 3 4 [[1, 6, 13, 21, 30]] [14, 1471, 54, 662]
+PASS 20-181 P_4103412333213323 3 3 [[1, 6, 12, 19]] []
+PASS 11-223 P_4112334123233 3 3 [[1, 5, 12, 26]] [4, 44, 17, 3]
+PASS 18-53 P_41124223323133 2 3 [[1, 6, 13, 20]] []
+PASS 19-145 P_4113143313133133411 3 3 [[1, 8, 22, 44]] []
+PASS 15-89 P_411314331313332 2 3 [[1, 6, 16, 35]] []
+PASS 15-65 P_4113324133133 2 3 [[1, 5, 12, 23]] []
+PASS 20-15 P_41133313331323 3 3 [[1, 6, 12, 20], [1, 5, 12, 20]] [10, 177, 2, 43]
+PASS 20-261 P_4121233323213323 4 4 [[1, 5, 12, 19, 27]] []
+PASS 12-963 P_412333143033 3 3 [[1, 5, 11, 17]] []
+PASS 19-161 P_4130314134133033133 3 3 [[1, 7, 16, 31]] [3, 285, 55, 91]
+PASS 17-349 P_4131313314330313133 3 3 [[1, 6, 13, 32]] [158, 70869, 1628, 60542]
+PASS 15-41 P_413133134222133 2 3 [[1, 8, 16, 28]] []
+PASS 13-103 P_413133143303133 3 3 [[1, 8, 13, 27]] [14, 1205, 478, 149]
+PASS 16-7 P_41330341413313 3 3 [[1, 7, 15, 25]] [1, 9, 0, 1]
+PASS 109 special cases {'2': 1, '3': 75, '4': 24, '5': 6, '6': 2, 'stable': 1} and all 18 third-or-higher records
+Enumerating connected shapes and computing mandatory inward sectors
+Independently enumerating boundary words and retesting the inward cells
+PASS enumeration.sha256 3 SHA-256 records
+PASS independent enumeration 18237564 words, first rejections 3125768 5930063 and complete physical data for 9181733 cases
+Testing distance three. The second search on every referral is uncapped
+500000 cases, remaining referred 610766
+1000000 cases, remaining referred 561093
+1500000 cases, remaining referred 524025
+2000000 cases, remaining referred 493323
+2500000 cases, remaining referred 464447
+3000000 cases, remaining referred 430282
+3500000 cases, remaining referred 381090
+4000000 cases, remaining referred 331987
+4500000 cases, remaining referred 291350
+5000000 cases, remaining referred 256920
+5500000 cases, remaining referred 225152
+6000000 cases, remaining referred 191895
+6500000 cases, remaining referred 162069
+7000000 cases, remaining referred 123824
+7500000 cases, remaining referred 94671
+8000000 cases, remaining referred 70321
+8500000 cases, remaining referred 34104
+9000000 cases, remaining referred 8059
+PASS angular.sha256 3 SHA-256 records
+PASS all 9181733 residual cases assigned
+Checking every HNF quotient and every six-corona ball
+PASS 665401 periods by order [(1, 1), (2, 1), (3, 1), (4, 3), (5, 4), (6, 12), (7, 23), (8, 66), (9, 139), (10, 341), (11, 567), (12, 2034), (13, 2495), (14, 6354), (15, 12908), (16, 30261), (17, 26556), (18, 110145), (19, 95967), (20, 377523)]
+PASS periods by number of representatives [(1, 31652), (2, 514616), (3, 1288), (4, 106602), (6, 10823), (8, 349), (10, 2), (12, 69)]
+PASS balls.sha256 2 SHA-256 records
+periods 665401 root tests 665401 strict six 665401 cells 1701219037 unresolved 0
+all	265295357	22115933	3878369	18237564	3125768	5930063	8516223	109	665401	17572163	12	18	1	2
+Independent whole-copy geometry for all 8,516,223 angular negatives
+PASS grid.sha256 1 SHA-256 records
+PASS identical case keys in both geometries 8516223
+PASS 9181733 inputs 8516223 tests 217536062 nodes 710867 max
+PASS all

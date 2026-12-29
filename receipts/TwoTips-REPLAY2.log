@@ -1,0 +1,19 @@
+3.14.5 (main, May 10 2026, 10:21:34) [Clang 21.0.0 (clang-2100.0.123.102)]
+PASS 35 SHA-256 records
+PASS 20-15 simultaneous rounding test, 3998 equal stars, no odd members. Slide control PASS.
+PASS 25 corruptions rejected, positive/negative C++ controls and a false stable inference tested
+PASS fourth 11 triangles 2 roots 4 obstructions [44, 17, 3]
+PASS fourth 22 triangles 1 roots 0 obstructions [11, 1, 0]
+PASS fourth 17 triangles 84 roots 158 obstructions [70869, 1628, 60542]
+PASS fourth 13 triangles 27 roots 14 obstructions [1205, 478, 149]
+PASS 237 cases {'strict': 42, 'outer only': 41, 'no third': 74, 'failed at K3': 80} 15 matching controls. Joint first zeros {4: 153, 3: 80, 5: 2, 6: 2}
+PASS fifth tests {'fifth roots': 5, 'second': 19} all blocked before layer three.
+PASS third-layer obstructions {'prefixes': 3257, 'rows': 28594, 'small permanent holes': 4708, 'empty rows': 9950, 'odd options': 63, 'second hole': 30} all-even prefixes in mixed cases {'T_11314331313332': 536, 'T_113324133133': 2051, 'T_142223333032': 15}
+Enumerating the two-tip class and testing forced contacts
+PASS boundary digests, ledger, periods [(1, 10697), (2, 136943), (3, 2082), (4, 16316), (6, 2271), (8, 50), (10, 2), (12, 17)] angular stages [(2, 10982), (3, 1238), (4, 237)]
+Rechecking all implicit support exclusions without any search limit
+PASS uncapped exclusions 2584088 support cases 1669699681 DFS nodes. All 12,457 angular rows reproduced.
+Independent traversal, filled strips and local angle demands
+PASS both generators and both groups agree byte for byte
+PASS both
+PYTHON=/opt/homebrew/bin/python3 CXX=c++ sh replay.sh both  1510.66s user 28.33s system 95% cpu 26:57.54 total

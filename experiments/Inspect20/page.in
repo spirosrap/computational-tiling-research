@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>20-15 · Four-corona obstruction</title>
+<style>
+:root {
+  color-scheme:light dark;
+  --canvas:Canvas;--ink:CanvasText;
+  --edge:color-mix(in srgb,CanvasText 53%,Canvas);
+  --rule:color-mix(in srgb,CanvasText 18%,Canvas);
+  --muted:color-mix(in srgb,CanvasText 74%,Canvas);
+  --blue:light-dark(#164ab8,#85b6ff);--saffron:light-dark(#994500,#ffa45a);
+  --root:light-dark(#063f41,#bff6e8);--one:light-dark(#4fa794,#68bcad);
+  --two:light-dark(#b3ddd4,#326a63);--three:light-dark(#e1eeeb,#1c393b);
+  --a:light-dark(#87b2ff,#558bec);--moving:light-dark(#ffbc68b8,#ffc180b8);
+  --aEdge:var(--blue);--bEdge:var(--saffron);
+  --aTint:color-mix(in srgb,var(--blue) 20%,Canvas);
+  --bTint:color-mix(in srgb,var(--saffron) 20%,Canvas);
+  --alert:light-dark(#c32c45,#ff637a);
+  --dangerTint:color-mix(in srgb,var(--alert) 25%,Canvas);
+}
+* { box-sizing:border-box }
+body { margin:0; background:var(--canvas); color:var(--ink); font:15px/1.45 system-ui,sans-serif; font-variant-numeric:tabular-nums }
+main { margin:0 auto; padding:clamp(14px,4vw,36px); max-width:1000px; }
+h1,h2,p,form,dl { margin:0; }
+h1 { font-size:clamp(1.3rem,3vw,1.8rem); font-weight:610; letter-spacing:-.025em }
+h2 { font-size:1.08rem; font-weight:550 }
+#outcome { font-size:.89rem; margin-top:.26rem; color:var(--muted) }
+header { border-bottom:1px solid var(--rule); padding-bottom:1rem }
+nav,form { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 }
+button,select { font:inherit; color:inherit; background:var(--canvas); border:1px solid var(--rule); padding:7px 9px; border-radius:6px; min-height:37px; }
+button[aria-pressed="true"] { background:var(--ink); color:var(--canvas) }
+button:hover,select:hover { border-color:var(--muted) }
+select { width:100%; min-width:0; }
+form label { flex:1 1 260px; min-width:0; }
+form label>span { display:block; font-size:.86rem; margin-bottom:.22rem }
+input[type="range"] { width:100%; margin:0; accent-color:var(--root); min-height:32px; }
+#stage { padding:14px 0 12px; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); }
+#legend { display:flex; gap:8px 18px; align-items:center; justify-content:center; flex-wrap:wrap; font-size:.86rem }
+#legend span { display:inline-flex; align-items:center; gap:6px; }
+#legend i { display:inline-block; width:14px; height:14px; border:1px solid var(--edge); border-radius:2px }
+#plot { width:100%; min-width:0; margin:8px auto; }
+svg { display:block; max-width:100%; height:auto; margin:auto; }
+#selection { text-align:center; }
+#detail { margin:14px 0; display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:10px 22px; }
+dt { color:var(--muted); font-size:.84rem; }
+dd { margin:2px 0 0; white-space:pre-wrap; font-family:ui-monospace,monospace; font-size:.87rem; overflow-wrap:anywhere; }
+details,footer { margin-top:1rem; font-size:.89rem; }
+summary { font-weight:550; }
+details p { margin-top:.55rem; max-width:80ch }
+footer { border-top:1px solid var(--rule); color:var(--muted); padding:12px 0; }
+#failure { color:var(--alert); font-weight:600; }
+@media (max-width:590px) {
+  #detail { grid-template-columns:1fr; }
+  nav button { flex:1 1 43%; }
+  nav { gap:6px; }
+  h2 { font-size:1rem; }
+}
+@media (pointer:coarse){button,select,input[type="range"] { min-height:44px; font-size:16px; }}
+</style>
+</head>
+<body>
+<main id="inspect20">
+<header>
+<h1>20-15 · Why a fourth corona fails</h1>
+<p id="outcome" aria-live="polite">Checking both witnesses and all possible branches…</p>
+<p id="failure" role="alert" hidden></p>
+<noscript>The exact computation needs JavaScript. The offline proof and certificates are also available in the research package.</noscript>
+</header>
+<section id="content" hidden>
+<nav aria-label="Proof stage">
+<button data-mode="witness" type="button">Two witnesses</button>
+<button data-mode="slides" type="button">Slides</button>
+<button data-mode="choices" type="button">21 assignments</button>
+<button data-mode="cuts" type="button">16 prefixes</button>
+</nav>
+<form onsubmit="return false">
+<label><span id="itemLabel">Prefix</span><select id="item"></select></label>
+<label id="subfield"><span id="subLabel">Neighborhood pair</span><select id="sub"></select></label>
+<label id="offset" hidden><span>Illustrated offset s = <output id="phaseValue">0.50</output></span><input id="phase" type="range" min="1" max="99" step="1" value="50"></label>
+</form>
+<div id="stage">
+<div id="selection" aria-live="polite"><h2 id="caption"></h2><p id="note"></p></div>
+<div id="plot"></div>
+<div id="legend"></div>
+</div>
+<dl id="detail"></dl>
+<details>
+<summary>What the checks establish</summary>
+<p>Every tile may be rotated, reflected and translated arbitrarily. Interiors are disjoint. Even a single common point counts as contact. A corona must put the whole preceding union in the interior. A strict prefix is a disk. Both witnesses have three strict coronas. Their layer counts differ.</p>
+<p>At a saturated lattice vertex, the incident angles partition the circle into multiples of 60°. Each contributing tile is registered or passes through the vertex along a straight edge. The second case becomes a half-plane covering three sectors. The relaxation forgets the rest of that body. Of 4,000 angular covers, two use such half-planes. In both cases the two marked blockers rule out every offset in each open interval. The drawing shows one common triangle per interval, sufficient to force an overlap. All other contacts, including point contacts, are accounted for because the full lattice halo is occupied.</p>
+<p>The seven eligible root neighborhoods give 21 ways to label their neighbors while retaining the necessary local support. Only five assignments have compatible continuations through the third layer. Their 16 prefixes are those still eligible for four under this test. The witnesses in the first tab belong to the larger set of three-corona patches. Eight retained prefixes lack a required neighborhood. In each remaining prefix two frontier centers force incompatible choices. The red cell shows one shared unit triangle for the selected pair of proposed copies.</p>
+<p>Pose [a, b, c, d, u, v] sends (x, y) to (ax+by+u, cx+dy+v) on basis vectors (1,0), (½,√3/2). The triangle (x,y,0) has vertices (x,y), (x+1,y), (x,y+1). Flag 1 denotes the other half of the unit parallelogram. The first 3,998 star IDs use the pinned atlas order, starting at zero. Assignment and prefix numbers here start at one.</p>
+</details>
+<footer>Craig S. Kaplan · 20iamond_2up.txt · physical lines 15–16 · record 8 of 142 · Hc = Hh = 3</footer>
+</section>
+</main>
+<script id="records" type="application/json">@@DATA@@</script>
+<script>
+@@EXACT@@
+@@VIEW@@
+@@APP@@
+</script>
+</body>
+</html>

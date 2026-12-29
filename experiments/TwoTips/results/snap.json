@@ -1,0 +1,102 @@
+{
+  "seed": {
+    "base_candidates": 332,
+    "lifted_candidates": 664,
+    "base_halo": 34,
+    "lifted_halo": 62,
+    "both_total": 3998,
+    "lifted_with_odd_member": 0,
+    "common_sorted_affine_sha256": "dbb39f4ee478199469477106d3e86a96525d12b1e8c9b5d700483d278cafe9c5",
+    "base_nodes": 7620,
+    "lifted_nodes": 20883
+  },
+  "controls": {
+    "inequalities": 34,
+    "positive_slide_control": [
+      [
+        [
+          -1,
+          -1,
+          1
+        ],
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          -1,
+          1,
+          0
+        ],
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          -1,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          -1,
+          1,
+          0
+        ],
+        [
+          -1,
+          1,
+          1
+        ],
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ]
+    ]
+  }
+}

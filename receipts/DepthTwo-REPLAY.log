@@ -1,0 +1,87 @@
+PASS SHA-256 78
+PASS exact catalogue cohort. Values are all rows, 1/2 selected, strict gains
+7 1 0 0
+9 20 0 0
+10 103 7 0
+11 594 19 0
+12 1192 3 0
+13 53 27 0
+14 25 17 0
+15 95 56 1
+16 36 22 0
+17 175 91 1
+18 81 48 0
+19 159 100 0
+20 142 88 2
+21 178 103 0
+22 149 85 1
+23 346 205 0
+24 524 114 1
+PASS 46 corruptions including Counter({'arc': 4, 'flat': 4, 'slope': 4, 'earlier hole': 1, 'cover': 1})
+PASS SHA-256 38
+15-93 [1, 6, 12] [1, 6, 14] shifted 1 raw 300 600 stars 2 trials 47
+17-125 [1, 8, 14] [1, 8, 14] shifted 1 raw 330 660 stars 1 trials 43
+20-205 [1, 8, 15] [1, 8, 15] shifted 2 raw 232 464 stars 4 trials 74
+20-273 [1, 6, 17] [1, 6, 17] shifted 1 raw 404 808 stars 3 trials 4948
+22-33 [1, 5, 12] [1, 5, 12] shifted 2 raw 423 846 stars 1 trials 245
+24-129 [1, 5, 15] [1, 5, 16] shifted 2 raw 426 852 stars 2 trials 52
+PASS six registered and arbitrary classifications
+15-93 [(1, 30, 1), (6, 78, 1), (12, 178, 1)] [(1, 30, 1), (6, 78, 1), (14, 210, 7)]
+17-125 [(1, 30, 1), (8, 122, 1), (14, 194, 1)] [(1, 30, 1), (8, 122, 1), (14, 201, 3)]
+20-205 [(1, 44, 1), (8, 180, 1), (15, 280, 1)] [(1, 44, 1), (8, 180, 1), (15, 278, 3)]
+20-273 [(1, 36, 1), (6, 120, 1), (17, 300, 1)] [(1, 36, 1), (6, 120, 1), (17, 287, 3)]
+22-33 [(1, 40, 1), (5, 104, 1), (12, 272, 1)] [(1, 40, 1), (5, 104, 1), (12, 270, 5)]
+24-129 [(1, 40, 1), (5, 112, 1), (15, 340, 1)] [(1, 40, 1), (5, 112, 1), (16, 350, 5)]
+PASS projection intervals and exposed edges
+15-93 viable [0] blocked [1] groups [[1]] clauses 21
+17-125 viable [0] blocked [] groups [[1]] clauses 20
+20-205 viable [0, 1] blocked [2, 3] groups [[4], [4]] clauses 60
+20-273 viable [2] blocked [0, 1] groups [[2]] clauses 91
+22-33 viable [0] blocked [] groups [[1]] clauses 30
+24-129 viable [1] blocked [0] groups [[2, 2]] clauses 56
+PASS necessary nonintegral contacts and sharp minima
+PASS 78 corruptions {'line': 6, 'label': 6, 'missing shifted contact': 6, 'exposed edge': 6, 'duplicate': 6, 'distortion': 6, 'holes as strict': 6, 'strict as actual holes': 6, 'omitted unit pose': 6, 'missing alternative': 6, 'missing doubled arc': 6, 'illegal isometry': 6, 'no saturated pivot': 6}
+PASS GapCases
+11-713 2 56 17 0
+13-61 6 50 14 0
+15-47 13 99 36 0
+17-79 8 18 4 0
+17-217 2 10 4 0
+17-243 16 141 43 0
+19-219 8 57 8 0
+19-269 8 408 118 0
+21-335 14 242 45 6
+22-211 15 61 11 0
+23-109 8 223 71 0
+23-259 2 7 2 0
+23-413 3 61 26 0
+23-483 77 182 57 0
+PASS mixed first rings Counter({'nodes': 1615, 'rows': 1106, 'area': 456, 'shifted first neighbors': 394, 'empty': 313, 'roots': 182, 'first holes': 47, 'changing': 31, 'covers': 6, 'cover nodes': 6})
+0 10-15 0.66 29
+40 13-33 21.06 3405
+80 15-23 48.44 6638
+120 15-169 76.17 9238
+160 17-49 98.81 10397
+200 17-181 128.76 12298
+240 18-1 160.19 13769
+280 18-143 188.18 15029
+320 19-113 225.54 16490
+360 19-229 282.0 23219
+400 20-31 312.52 24145
+440 20-175 343.71 25304
+480 21-23 369.17 26267
+520 21-155 417.42 29374
+560 21-289 458.05 31111
+600 22-73 514.92 35991
+640 22-229 557.6 37656
+680 23-55 600.85 38889
+720 23-191 634.1 40979
+760 23-303 665.96 42888
+800 23-471 695.9 44641
+840 23-617 745.61 50877
+880 24-39 774.42 52743
+920 24-397 799.5 53423
+960 24-841 824.34 54343
+PASS Counter({'cover nodes': 75055, 'clauses': 54736, 'edges': 48361, 'rows': 29868, 'hole rule 2': 17854, 'stars': 9094, 'roots': 8912, 'empty rows': 7367, 'local': 6892, 'patterns': 3541, 'shapes': 979, 'odd': 182, 'hole rule 4': 118, 'hole rule 3': 4})
+PASS DepthTwo all
+PYTHON=/opt/homebrew/bin/python3 CXX=c++ sh replay.sh all  745.24s user 33.17s system 87% cpu 14:51.95 total

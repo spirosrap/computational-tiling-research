@@ -1,0 +1,6 @@
+PASS 10 SHA-256 records
+PASS standalone inspector 50854 bytes
+PASS geometry { choices: 21, prefixes: 16, empty: 8, pairs: 8, products: 39 } rows 48
+PASS 25 damaged objects rejected
+PASS 11272 scene geometries at two widths
+PASS all bundled interaction choices under the DOM adapter
