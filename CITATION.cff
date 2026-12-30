@@ -5,6 +5,6 @@ type: software
 authors:
   - family-names: Raptis
     given-names: Spiros
-version: "0.1.0"
-date-released: 2026-12-29
+version: "0.2.0"
+date-released: "2026-12-30"
 abstract: "AI-assisted computational research in planar tilings, with exact witnesses and reproducible finite geometric exclusions. External peer review and historical priority remain open."

@@ -1,0 +1,118 @@
+[
+ [
+  "first",
+  {
+   "per": [
+    41899078,
+    "1f41db967005b78eae96b3e177efcda14a5a951286a31158ce882fd59e67b3d0"
+   ],
+   "ext": [
+    6998,
+    "240cb1b338184b4a39b84cf365bda266ad788525164d1193b3e476f24a695fa8"
+   ],
+   "checked": [
+    36569,
+    "0da9a41a23e06aaac160e37e043d149d6e5cea33a9a1e4203009135837aa7e2b"
+   ],
+   "high": [
+    1928,
+    "b6ee26bef80dba6b4e17ca0c0c1df777cddb889b946d5047ca2ab9020e75504c"
+   ],
+   "negative": [
+    675715152,
+    "2ffd399c130a51a3e091fec672a5ecf6f1c9cbcc40a5eb4cdd260f8dd4df2198"
+   ],
+   "direct": [
+    3320000000,
+    "d1f3dc0fbef86c5bf18212d46442be571347b986eb0d4868f5d7d42203f5794e"
+   ]
+  }
+ ],
+ [
+  "second",
+  {
+   "per": [
+    10158933,
+    "cf8772b201ddda8c61bb0d73954a50273ed3b94225a1470100e208204a1eb570"
+   ],
+   "ext": [
+    772,
+    "7391f1ab171fe95907f12fba7edd56f79d4bfdce451e42224ce22c647333a425"
+   ],
+   "checked": [
+    6047,
+    "e6bedbe755e17db32fb4bda79ba701bf754242f19418b7fe9b17362b2ed33581"
+   ],
+   "high": [
+    312,
+    "3c5677b7c5e6a19cff8ba164f5dbfda4f5f4ceb9f871e14cfc407e47aa4ab335"
+   ],
+   "negative": [
+    134809312,
+    "a24751614283de73869f362f7afa6f3acd6e0fb288de3ec131a985ef9f5c5143"
+   ],
+   "direct": [
+    920000000,
+    "18d21f79da34348e2792ad290e84a76a6ac43e8e9701829da1a4793daf245234"
+   ]
+  }
+ ],
+ [
+  "third",
+  {
+   "per": [
+    12454345,
+    "c4e787fa37d3ac7ca9cd2bf6cd21a7f059f4ab8e99abcb3fa0e7d6fa36ebbaca"
+   ],
+   "ext": [
+    728,
+    "47b2c0c4ffd98725c7a11a4b1f9edab864be815f9bfae124f3face2d7127d3eb"
+   ],
+   "checked": [
+    5260,
+    "35e176ca631f61c2107736bee23ddd4df5e10c26a2a0156ec57925a2591d6769"
+   ],
+   "high": [
+    280,
+    "b46ed261c3a080a021c1ac3acebd8ffabb5b493c0d336cf0789511bcbd2df115"
+   ],
+   "negative": [
+    184328968,
+    "55a1394ba0f1abab6117ac9e08894c97274f5a7e9832414d0376a8b469975d47"
+   ],
+   "direct": [
+    880000000,
+    "1d67d42792aa15458a8d8c5cda1b28bcca800e914f6d985f0ed5653a7de62102"
+   ]
+  }
+ ],
+ [
+  "last",
+  {
+   "per": [
+    11264674,
+    "d5c9f97f74fbae2ac2ac9ada6316ffe7ce65bfcadc117c9355eff6985470deb1"
+   ],
+   "ext": [
+    918,
+    "87aa8644b6b5888c7640cb98b00a561230fe9bec1d3c8c213de2ab8cb9496df0"
+   ],
+   "checked": [
+    5072,
+    "4dcfbde1b9ca5f5e0f9f84c2acea9e90c9f735ca3483a4b60f6a72c841482fd1"
+   ],
+   "high": [
+    264,
+    "b1050d6c7c45fd5472d2e2a35a8f2dcbf6134e9cfebd0442a142dc2a1f469624"
+   ],
+   "negative": [
+    148068728,
+    "04a76b1f6b17263bea932bacbe9727d62a287b7a91690891138aeae588250141"
+   ],
+   "direct": [
+    904483752,
+    "8653234648e2713349463018c1d731f53c8e43073a2b4c4de9e62b0be48595b1"
+   ]
+  }
+ ]
+]

@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parent
 UPSTREAM='https://cs.uwaterloo.ca/~csk/heesch/iamond/'
 p=argparse.ArgumentParser();p.add_argument('--local',type=Path);a=p.parse_args()
 cache={}
-for packet in ['DepthTwo','GapCases']:
+for packet in ['DepthTwo','GapCases','Reach23','Reach24','Second23','Second24']:
     for m in sorted((ROOT/'experiments'/packet).rglob('SHA256SUMS')):
         for line in m.read_text().splitlines():
             h,n=line.split(None,1);n=n.lstrip('*').strip()

@@ -1,0 +1,73 @@
+1000000 active, 16714 periods, 4 for joint checks
+2000000 active, 35103 periods, 7 for joint checks
+3000000 active, 47652 periods, 10 for joint checks
+4000000 active, 55921 periods, 17 for joint checks
+5000000 active, 63798 periods, 24 for joint checks
+6000000 active, 69443 periods, 25 for joint checks
+7000000 active, 76585 periods, 25 for joint checks
+8000000 active, 87222 periods, 25 for joint checks
+9000000 active, 99566 periods, 26 for joint checks
+10000000 active, 111045 periods, 26 for joint checks
+11000000 active, 126842 periods, 26 for joint checks
+12000000 active, 139351 periods, 26 for joint checks
+13000000 active, 149787 periods, 26 for joint checks
+14000000 active, 161168 periods, 26 for joint checks
+15000000 active, 175371 periods, 26 for joint checks
+16000000 active, 185376 periods, 26 for joint checks
+17000000 active, 197822 periods, 26 for joint checks
+18000000 active, 207107 periods, 26 for joint checks
+19000000 active, 226331 periods, 26 for joint checks
+20000000 active, 235965 periods, 26 for joint checks
+21000000 active, 246243 periods, 26 for joint checks
+22000000 active, 259612 periods, 26 for joint checks
+23000000 active, 269576 periods, 26 for joint checks
+24000000 active, 280986 periods, 27 for joint checks
+25000000 active, 299181 periods, 27 for joint checks
+26000000 active, 315700 periods, 27 for joint checks
+27000000 active, 334616 periods, 27 for joint checks
+28000000 active, 349515 periods, 27 for joint checks
+29000000 active, 358939 periods, 27 for joint checks
+30000000 active, 369357 periods, 28 for joint checks
+31000000 active, 379723 periods, 28 for joint checks
+32000000 active, 390215 periods, 29 for joint checks
+33000000 active, 399071 periods, 29 for joint checks
+34000000 active, 411113 periods, 29 for joint checks
+35000000 active, 435722 periods, 29 for joint checks
+36000000 active, 443462 periods, 29 for joint checks
+37000000 active, 456061 periods, 29 for joint checks
+38000000 active, 468950 periods, 29 for joint checks
+39000000 active, 471844 periods, 29 for joint checks
+40000000 active, 480129 periods, 29 for joint checks
+41000000 active, 488836 periods, 29 for joint checks
+42000000 active, 499934 periods, 29 for joint checks
+43000000 active, 523534 periods, 29 for joint checks
+44000000 active, 533337 periods, 29 for joint checks
+45000000 active, 545488 periods, 29 for joint checks
+46000000 active, 555941 periods, 29 for joint checks
+47000000 active, 570107 periods, 30 for joint checks
+48000000 active, 582964 periods, 30 for joint checks
+49000000 active, 595017 periods, 30 for joint checks
+50000000 active, 604539 periods, 30 for joint checks
+51000000 active, 622711 periods, 30 for joint checks
+52000000 active, 634082 periods, 30 for joint checks
+53000000 active, 654500 periods, 30 for joint checks
+54000000 active, 678281 periods, 30 for joint checks
+55000000 active, 693101 periods, 30 for joint checks
+56000000 active, 704441 periods, 31 for joint checks
+57000000 active, 713126 periods, 31 for joint checks
+58000000 active, 723109 periods, 31 for joint checks
+59000000 active, 736086 periods, 31 for joint checks
+60000000 active, 746623 periods, 31 for joint checks
+61000000 active, 758420 periods, 31 for joint checks
+62000000 active, 773376 periods, 31 for joint checks
+63000000 active, 782081 periods, 31 for joint checks
+64000000 active, 795975 periods, 31 for joint checks
+65000000 active, 813138 periods, 31 for joint checks
+66000000 active, 832058 periods, 32 for joint checks
+order 23 simple 265565628 mode all skipped 0
+stored 66409272 73315674 125840682
+closed 61235306 4319364 9339 93 8
+calls 10072839839 167975728 25338855 2619970 1173145
+maximum 663 1111 20012 100001 273161
+periods 0 0 796595 0 48455 0 34 0 46 0 0 0 0
+joint 32 periodic 845130 roots 845130 alternate 0 disk triangles 2574341585

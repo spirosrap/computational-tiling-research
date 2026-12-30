@@ -1,0 +1,67 @@
+"""Generate an exact partition of the remaining length ranges and test all outcomes."""
+from fractions import Fraction as Q
+from itertools import combinations
+from collections import Counter
+from pathlib import Path
+import json,sys
+import tiles as t
+if not __debug__:raise RuntimeError('Enable assertions')
+def walls(A,B):
+ # Components at both generators of each form. Relative comparisons
+ # across one corner match use a sum of two such forms.
+ V=t.polygon(A)[:-1];W=t.polygon(B)[:-1];pool=set()
+ for i in range(11):
+  for j in range(11):
+   u,v=t.dif(V[i],V[j]);x,y=t.dif(W[i],W[j])
+   pool.update(((u,x),(v,y),(u+v,x+y)))
+ cuts=set()
+ for f in pool:
+  for g in pool:
+   r,s=t.add(f,g)
+   if r*s<0:cuts.add(Q(r,r-s))
+ return sorted(cuts),pool
+def check_order(A,B,cuts):
+ # A second construction directly follows the ordered axes through
+ # each native subpath and compares every pair of projected differences.
+ def axis(C):
+  x=y=0;L=[]
+  for n,(u,v)in zip(C,((-1,0),(-1,1),(0,1),(-1,1),(-1,0),(0,-1),(1,-1),(0,-1),(1,-1),(1,0),(0,1))):
+   L.append((x,y,x+y));x+=u*n;y+=v*n
+  assert x==y==0
+  return [a-b for i in range(3)for a in [z[i]for z in L]for b in [z[i]for z in L]]
+ F=sorted(set(zip(axis(A),axis(B),strict=True)))
+ zeros=set()
+ for (u,x),(v,y)in combinations(F,2):
+  if x>y and u<v:zeros.add(Q(v-u,v-u+x-y))
+ assert sorted(zeros)==cuts
+def slice_at(A,B,r):
+ n=r.numerator;m=r.denominator
+ return t.primitive([(m-n)*i+n*j for i,j in zip(A,B,strict=True)])
+def cells(R):
+ if len(R)==1:
+  yield R;return
+ A,B=R
+ cuts,X=walls(A,B);check_order(A,B,cuts)
+ start=slice_at(A,B,Q(0))
+ for r in cuts:
+  end=slice_at(A,B,r)
+  yield start,end
+  yield end,
+  start=end
+ yield start,B
+def valid(p,C):
+ mid=[sum(col)for col in zip(*C,strict=True)]
+ assert min(mid)>0 and t.polygon(mid)[-1]==(0,0)
+ for i,j in combinations(range(11),2):
+  vals=[v[i]-v[j]for v in C]
+  assert min(vals)>=0 or max(vals)<=0
+  if (p[i]==p[j])!=all(x==0 for x in vals):return False
+ return True
+def full_list(ends):
+ X=[];skipped=[]
+ for p,R in ends:
+  assert all(len(v)==11 and min(v)>=0 and t.polygon(v)[-1]==(0,0)for v in R)
+  for C in cells(R):
+   if valid(p,C):X.append((p,C))
+   else:skipped.append((p,C))
+ return X,skipped

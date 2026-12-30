@@ -1,0 +1,23 @@
+PASS SHA-256 54
+Work directory [local temporary path omitted]
+PASS table 24 142865618 2023 524 731 768 0
+PASS order-24 production partitions ['first', 'second', 'third', 'last', 'tail'] referral list and counters
+PASS 24 8 positive controls, both routes, tiny-cap referrals, including 0 extra shapes
+2023 unpacked
+progress 24 0 2023 additional 0
+progress 24 200 2023 additional 0
+progress 24 400 2023 additional 0
+progress 24 600 2023 additional 0
+progress 24 800 2023 additional 0
+progress 24 1000 2023 additional 0
+progress 24 1200 2023 additional 0
+progress 24 1400 2023 additional 0
+progress 24 1600 2023 additional 0
+progress 24 1800 2023 additional 0
+progress 24 2000 2023 additional 0
+PASS 24 catalogue 524 empty 731 outside 768 additional 0 controls 3
+group	after_inward_and_periods	early_rejections	referrals	listed_hh2_or_higher	listed_1_2	listed_2_2	listed_hh3_or_higher	outside_empty_K2	outside_positive_K2	outside_K2_stars	outside_mixed_stars	outside_mixed_shapes	additional_Hh2	negative_controls
+24	142865618	142863595	2023	524	114	311	99	731	768	1382	0	0	0	3
+n	key	K2	first_id	one_outer_witness_sizes	all_midpoint_completions	min_shifted	max_shifted	min_point_only_shifted	common_shifted_maps	forced_point_sites_doubled
+PASS second-corona checks for groups 24 mode independent
+PYTHON=/opt/homebrew/bin/python3 CXX=c++ sh replay.sh independent  270.16s user 14.27s system 97% cpu 4:50.40 total

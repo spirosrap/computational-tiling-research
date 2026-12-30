@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1510" height="1210" viewBox="0 0 1510 1210">
+<rect width="1510" height="1210" fill="#f7f5ef"/>
+<text x="45.00" y="54.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="start" font-weight="700" fill="#267476">20-15     /     REAL LENGTH VARIATIONS</text>
+<text x="45.00" y="109.00" font-family="Helvetica,Arial,sans-serif" font-size="43" text-anchor="start" font-weight="700" fill="#123d43">The seed and its 19 periodic exceptions</text>
+<text x="45.00" y="151.00" font-family="Helvetica,Arial,sans-serif" font-size="21" text-anchor="start" font-weight="400" fill="#123d43">Each signed index changes that side by ±t. Side 0 starts at the marked vertex and runs down and right.</text>
+<path d="M1060.00,96.00L1110.00,96.00" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<text x="1124.00" y="103.00" font-family="Helvetica,Arial,sans-serif" font-size="20" text-anchor="start" font-weight="400" fill="#123d43">longer</text>
+<path d="M1235.00,96.00L1285.00,96.00" stroke="#7d55a9" stroke-width="5" stroke-linecap="round"/>
+<text x="1299.00" y="103.00" font-family="Helvetica,Arial,sans-serif" font-size="20" text-anchor="start" font-weight="400" fill="#123d43">shorter</text>
+<path d="M45.00,187.00L310.00,187.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<text x="53.00" y="218.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="start" font-weight="700" fill="#347579">00</text>
+<text x="299.00" y="218.00" font-family="Helvetica,Arial,sans-serif" font-size="20" text-anchor="end" font-weight="700" fill="#123d43">20-15</text>
+<polygon points="104.00,298.00 120.00,325.71 152.00,325.71 168.00,353.43 232.00,353.43 248.00,325.71 216.00,325.71 200.00,298.00 216.00,270.29 200.00,242.57 168.00,242.57 152.00,270.29 120.00,270.29" fill="#1d5c64" stroke="#133e44" stroke-width="2.3" stroke-linejoin="round"/>
+<circle cx="104.00" cy="298.00" r="4" fill="#0c3139" stroke="#ffffff" stroke-width="1"/>
+<text x="53.00" y="398.00" font-family="Helvetica,Arial,sans-serif" font-size="19" text-anchor="start" font-weight="400" fill="#123d43">t = 0</text>
+<text x="301.00" y="398.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="end" font-weight="400" fill="#326268">Hc = Hh = 3</text>
+<path d="M322.00,187.00L322.00,419.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<path d="M331.00,187.00L596.00,187.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<text x="339.00" y="218.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="start" font-weight="700" fill="#347579">01</text>
+<text x="585.00" y="218.00" font-family="Helvetica,Arial,sans-serif" font-size="20" text-anchor="end" font-weight="700" fill="#123d43">+1 −3</text>
+<polygon points="390.00,298.00 406.00,325.71 470.00,325.71 486.00,353.43 518.00,353.43 534.00,325.71 502.00,325.71 486.00,298.00 502.00,270.29 486.00,242.57 454.00,242.57 438.00,270.29 406.00,270.29" fill="#c3e0db" stroke="#133e44" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M406.00,325.71L470.00,325.71" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<path d="M486.00,353.43L518.00,353.43" stroke="#7d55a9" stroke-width="5" stroke-linecap="round"/>
+<circle cx="390.00" cy="298.00" r="4" fill="#0c3139" stroke="#ffffff" stroke-width="1"/>
+<text x="339.00" y="398.00" font-family="Helvetica,Arial,sans-serif" font-size="19" text-anchor="start" font-weight="400" fill="#123d43">t = 1</text>
+<text x="587.00" y="398.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="end" font-weight="400" fill="#326268">1 per period</text>
+<path d="M608.00,187.00L608.00,419.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<path d="M617.00,187.00L882.00,187.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<text x="625.00" y="218.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="start" font-weight="700" fill="#347579">02</text>
+<text x="871.00" y="218.00" font-family="Helvetica,Arial,sans-serif" font-size="20" text-anchor="end" font-weight="700" fill="#123d43">+1 +9</text>
+<polygon points="660.00,298.00 676.00,325.71 740.00,325.71 756.00,353.43 820.00,353.43 836.00,325.71 804.00,325.71 788.00,298.00 804.00,270.29 788.00,242.57 724.00,242.57 708.00,270.29 676.00,270.29" fill="#c3e0db" stroke="#133e44" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M676.00,325.71L740.00,325.71" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<path d="M788.00,242.57L724.00,242.57" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<circle cx="660.00" cy="298.00" r="4" fill="#0c3139" stroke="#ffffff" stroke-width="1"/>
+<text x="625.00" y="398.00" font-family="Helvetica,Arial,sans-serif" font-size="19" text-anchor="start" font-weight="400" fill="#123d43">t = 1</text>
+<text x="873.00" y="398.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="end" font-weight="400" fill="#326268">2 per period</text>
+<path d="M894.00,187.00L894.00,419.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<path d="M903.00,187.00L1168.00,187.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<text x="911.00" y="218.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="start" font-weight="700" fill="#347579">03</text>
+<text x="1157.00" y="218.00" font-family="Helvetica,Arial,sans-serif" font-size="20" text-anchor="end" font-weight="700" fill="#123d43">+1 +9</text>
+<polygon points="930.00,298.00 946.00,325.71 1042.00,325.71 1058.00,353.43 1122.00,353.43 1138.00,325.71 1106.00,325.71 1090.00,298.00 1106.00,270.29 1090.00,242.57 994.00,242.57 978.00,270.29 946.00,270.29" fill="#c3e0db" stroke="#133e44" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M946.00,325.71L1042.00,325.71" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<path d="M1090.00,242.57L994.00,242.57" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<circle cx="930.00" cy="298.00" r="4" fill="#0c3139" stroke="#ffffff" stroke-width="1"/>
+<text x="911.00" y="398.00" font-family="Helvetica,Arial,sans-serif" font-size="19" text-anchor="start" font-weight="400" fill="#123d43">t = 2</text>
+<text x="1159.00" y="398.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="end" font-weight="400" fill="#326268">2 per period</text>
+<path d="M1180.00,187.00L1180.00,419.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<path d="M1189.00,187.00L1454.00,187.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<text x="1197.00" y="218.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="start" font-weight="700" fill="#347579">04</text>
+<text x="1443.00" y="218.00" font-family="Helvetica,Arial,sans-serif" font-size="20" text-anchor="end" font-weight="700" fill="#123d43">+1 +11</text>
+<polygon points="1232.00,298.00 1248.00,325.71 1312.00,325.71 1328.00,353.43 1392.00,353.43 1408.00,325.71 1376.00,325.71 1360.00,298.00 1376.00,270.29 1360.00,242.57 1328.00,242.57 1312.00,270.29 1248.00,270.29" fill="#c3e0db" stroke="#133e44" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M1248.00,325.71L1312.00,325.71" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<path d="M1312.00,270.29L1248.00,270.29" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<circle cx="1232.00" cy="298.00" r="4" fill="#0c3139" stroke="#ffffff" stroke-width="1"/>
+<text x="1197.00" y="398.00" font-family="Helvetica,Arial,sans-serif" font-size="19" text-anchor="start" font-weight="400" fill="#123d43">t = 1</text>
+<text x="1445.00" y="398.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="end" font-weight="400" fill="#326268">1 per period</text>
+<path d="M45.00,430.00L310.00,430.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<text x="53.00" y="461.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="start" font-weight="700" fill="#347579">05</text>
+<text x="299.00" y="461.00" font-family="Helvetica,Arial,sans-serif" font-size="20" text-anchor="end" font-weight="700" fill="#123d43">+2 +6</text>
+<polygon points="100.94,528.00 115.96,554.00 145.98,554.00 176.00,606.00 236.04,606.00 251.06,580.00 221.03,580.00 191.01,528.00 206.02,502.00 191.01,476.00 160.99,476.00 145.98,502.00 115.96,502.00" fill="#c3e0db" stroke="#133e44" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M145.98,554.00L176.00,606.00" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<path d="M221.03,580.00L191.01,528.00" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<circle cx="100.94" cy="528.00" r="4" fill="#0c3139" stroke="#ffffff" stroke-width="1"/>
+<text x="53.00" y="641.00" font-family="Helvetica,Arial,sans-serif" font-size="19" text-anchor="start" font-weight="400" fill="#123d43">t = 1</text>
+<text x="301.00" y="641.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="end" font-weight="400" fill="#326268">2 per period</text>
+<path d="M322.00,430.00L322.00,662.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<path d="M331.00,430.00L596.00,430.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<text x="339.00" y="461.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="start" font-weight="700" fill="#347579">06</text>
+<text x="585.00" y="461.00" font-family="Helvetica,Arial,sans-serif" font-size="20" text-anchor="end" font-weight="700" fill="#123d43">+3 +9</text>
+<polygon points="374.00,541.00 390.00,568.71 422.00,568.71 438.00,596.43 534.00,596.43 550.00,568.71 518.00,568.71 502.00,541.00 518.00,513.29 502.00,485.57 438.00,485.57 422.00,513.29 390.00,513.29" fill="#c3e0db" stroke="#133e44" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M438.00,596.43L534.00,596.43" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<path d="M502.00,485.57L438.00,485.57" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<circle cx="374.00" cy="541.00" r="4" fill="#0c3139" stroke="#ffffff" stroke-width="1"/>
+<text x="339.00" y="641.00" font-family="Helvetica,Arial,sans-serif" font-size="19" text-anchor="start" font-weight="400" fill="#123d43">t = 1</text>
+<text x="587.00" y="641.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="end" font-weight="400" fill="#326268">2 per period</text>
+<path d="M608.00,430.00L608.00,662.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<path d="M617.00,430.00L882.00,430.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<text x="625.00" y="461.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="start" font-weight="700" fill="#347579">07</text>
+<text x="871.00" y="461.00" font-family="Helvetica,Arial,sans-serif" font-size="20" text-anchor="end" font-weight="700" fill="#123d43">+4 +10</text>
+<polygon points="680.00,534.07 696.00,561.78 728.00,561.78 744.00,589.50 808.00,589.50 816.00,575.64 784.00,575.64 768.00,547.93 784.00,520.22 768.00,492.50 736.00,492.50 728.00,506.36 696.00,506.36" fill="#c3e0db" stroke="#133e44" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M808.00,589.50L816.00,575.64" stroke="#7d55a9" stroke-width="5" stroke-linecap="round"/>
+<path d="M736.00,492.50L728.00,506.36" stroke="#7d55a9" stroke-width="5" stroke-linecap="round"/>
+<circle cx="680.00" cy="534.07" r="4" fill="#0c3139" stroke="#ffffff" stroke-width="1"/>
+<text x="625.00" y="641.00" font-family="Helvetica,Arial,sans-serif" font-size="19" text-anchor="start" font-weight="400" fill="#123d43">t = −1/2</text>
+<text x="873.00" y="641.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="end" font-weight="400" fill="#326268">2 per period</text>
+<path d="M894.00,430.00L894.00,662.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<path d="M903.00,430.00L1168.00,430.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<text x="911.00" y="461.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="start" font-weight="700" fill="#347579">08</text>
+<text x="1157.00" y="461.00" font-family="Helvetica,Arial,sans-serif" font-size="20" text-anchor="end" font-weight="700" fill="#123d43">+4 +10</text>
+<polygon points="958.94,554.00 973.96,580.00 1003.98,580.00 1018.99,606.00 1079.03,606.00 1109.06,554.00 1079.03,554.00 1064.02,528.00 1079.03,502.00 1064.02,476.00 1034.00,476.00 1003.98,528.00 973.96,528.00" fill="#c3e0db" stroke="#133e44" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M1079.03,606.00L1109.06,554.00" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<path d="M1034.00,476.00L1003.98,528.00" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<circle cx="958.94" cy="554.00" r="4" fill="#0c3139" stroke="#ffffff" stroke-width="1"/>
+<text x="911.00" y="641.00" font-family="Helvetica,Arial,sans-serif" font-size="19" text-anchor="start" font-weight="400" fill="#123d43">t = 1</text>
+<text x="1159.00" y="641.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="end" font-weight="400" fill="#326268">4 per period</text>
+<path d="M1180.00,430.00L1180.00,662.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<path d="M1189.00,430.00L1454.00,430.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<text x="1197.00" y="461.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="start" font-weight="700" fill="#347579">09</text>
+<text x="1443.00" y="461.00" font-family="Helvetica,Arial,sans-serif" font-size="20" text-anchor="end" font-weight="700" fill="#123d43">+4 +12</text>
+<polygon points="1251.20,562.67 1263.71,584.33 1288.73,584.33 1301.24,606.00 1351.27,606.00 1388.80,541.00 1363.78,541.00 1351.27,519.33 1363.78,497.67 1351.27,476.00 1326.25,476.00 1313.75,497.67 1288.73,497.67" fill="#c3e0db" stroke="#133e44" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M1351.27,606.00L1388.80,541.00" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<path d="M1288.73,497.67L1251.20,562.67" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<circle cx="1251.20" cy="562.67" r="4" fill="#0c3139" stroke="#ffffff" stroke-width="1"/>
+<text x="1197.00" y="641.00" font-family="Helvetica,Arial,sans-serif" font-size="19" text-anchor="start" font-weight="400" fill="#123d43">t = 2</text>
+<text x="1445.00" y="641.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="end" font-weight="400" fill="#326268">4 per period</text>
+<path d="M45.00,673.00L310.00,673.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<text x="53.00" y="704.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="start" font-weight="700" fill="#347579">10</text>
+<text x="299.00" y="704.00" font-family="Helvetica,Arial,sans-serif" font-size="20" text-anchor="end" font-weight="700" fill="#123d43">+5 −9</text>
+<polygon points="104.00,784.00 120.00,811.71 152.00,811.71 168.00,839.43 232.00,839.43 248.00,811.71 232.00,811.71 216.00,784.00 232.00,756.29 216.00,728.57 168.00,728.57 152.00,756.29 120.00,756.29" fill="#c3e0db" stroke="#133e44" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M248.00,811.71L232.00,811.71" stroke="#7d55a9" stroke-width="5" stroke-linecap="round"/>
+<path d="M216.00,728.57L168.00,728.57" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<circle cx="104.00" cy="784.00" r="4" fill="#0c3139" stroke="#ffffff" stroke-width="1"/>
+<text x="53.00" y="884.00" font-family="Helvetica,Arial,sans-serif" font-size="19" text-anchor="start" font-weight="400" fill="#123d43">t = −1/2</text>
+<text x="301.00" y="884.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="end" font-weight="400" fill="#326268">2 per period</text>
+<path d="M322.00,673.00L322.00,905.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<path d="M331.00,673.00L596.00,673.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<text x="339.00" y="704.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="start" font-weight="700" fill="#347579">11</text>
+<text x="585.00" y="704.00" font-family="Helvetica,Arial,sans-serif" font-size="20" text-anchor="end" font-weight="700" fill="#123d43">+7 +12</text>
+<polygon points="394.45,797.00 409.46,823.00 439.48,823.00 454.49,849.00 514.54,849.00 529.55,823.00 499.53,823.00 484.52,797.00 514.54,745.00 499.53,719.00 469.51,719.00 454.49,745.00 424.47,745.00" fill="#c3e0db" stroke="#133e44" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M484.52,797.00L514.54,745.00" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<path d="M424.47,745.00L394.45,797.00" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<circle cx="394.45" cy="797.00" r="4" fill="#0c3139" stroke="#ffffff" stroke-width="1"/>
+<text x="339.00" y="884.00" font-family="Helvetica,Arial,sans-serif" font-size="19" text-anchor="start" font-weight="400" fill="#123d43">t = 1</text>
+<text x="587.00" y="884.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="end" font-weight="400" fill="#326268">2 per period</text>
+<path d="M608.00,673.00L608.00,905.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<path d="M617.00,673.00L882.00,673.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<text x="625.00" y="704.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="start" font-weight="700" fill="#347579">12</text>
+<text x="871.00" y="704.00" font-family="Helvetica,Arial,sans-serif" font-size="20" text-anchor="end" font-weight="700" fill="#123d43">+9 −11</text>
+<polygon points="676.00,784.00 692.00,811.71 724.00,811.71 740.00,839.43 804.00,839.43 820.00,811.71 788.00,811.71 772.00,784.00 788.00,756.29 772.00,728.57 724.00,728.57 708.00,756.29 692.00,756.29" fill="#c3e0db" stroke="#133e44" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M772.00,728.57L724.00,728.57" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<path d="M708.00,756.29L692.00,756.29" stroke="#7d55a9" stroke-width="5" stroke-linecap="round"/>
+<circle cx="676.00" cy="784.00" r="4" fill="#0c3139" stroke="#ffffff" stroke-width="1"/>
+<text x="625.00" y="884.00" font-family="Helvetica,Arial,sans-serif" font-size="19" text-anchor="start" font-weight="400" fill="#123d43">t = 1/2</text>
+<text x="873.00" y="884.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="end" font-weight="400" fill="#326268">2 per period</text>
+<path d="M894.00,673.00L894.00,905.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<path d="M903.00,673.00L1168.00,673.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<text x="911.00" y="704.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="start" font-weight="700" fill="#347579">13</text>
+<text x="1157.00" y="704.00" font-family="Helvetica,Arial,sans-serif" font-size="20" text-anchor="end" font-weight="700" fill="#123d43">+10 −12</text>
+<polygon points="962.00,784.00 978.00,811.71 1010.00,811.71 1026.00,839.43 1090.00,839.43 1106.00,811.71 1074.00,811.71 1058.00,784.00 1074.00,756.29 1058.00,728.57 1026.00,728.57 1018.00,742.43 986.00,742.43" fill="#c3e0db" stroke="#133e44" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M1026.00,728.57L1018.00,742.43" stroke="#7d55a9" stroke-width="5" stroke-linecap="round"/>
+<path d="M986.00,742.43L962.00,784.00" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<circle cx="962.00" cy="784.00" r="4" fill="#0c3139" stroke="#ffffff" stroke-width="1"/>
+<text x="911.00" y="884.00" font-family="Helvetica,Arial,sans-serif" font-size="19" text-anchor="start" font-weight="400" fill="#123d43">t = −1/2</text>
+<text x="1159.00" y="884.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="end" font-weight="400" fill="#326268">2 per period</text>
+<path d="M1180.00,673.00L1180.00,905.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<path d="M1189.00,673.00L1454.00,673.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<text x="1197.00" y="704.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="start" font-weight="700" fill="#347579">14</text>
+<text x="1443.00" y="704.00" font-family="Helvetica,Arial,sans-serif" font-size="20" text-anchor="end" font-weight="700" fill="#123d43">+0 −3 +4</text>
+<polygon points="1252.45,771.00 1282.47,823.00 1312.49,823.00 1327.51,849.00 1357.53,849.00 1387.55,797.00 1357.53,797.00 1342.52,771.00 1357.53,745.00 1342.52,719.00 1312.49,719.00 1297.48,745.00 1267.46,745.00" fill="#c3e0db" stroke="#133e44" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M1252.45,771.00L1282.47,823.00" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<path d="M1327.51,849.00L1357.53,849.00" stroke="#7d55a9" stroke-width="5" stroke-linecap="round"/>
+<path d="M1357.53,849.00L1387.55,797.00" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<circle cx="1252.45" cy="771.00" r="4" fill="#0c3139" stroke="#ffffff" stroke-width="1"/>
+<text x="1197.00" y="884.00" font-family="Helvetica,Arial,sans-serif" font-size="19" text-anchor="start" font-weight="400" fill="#123d43">t = 1</text>
+<text x="1445.00" y="884.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="end" font-weight="400" fill="#326268">2 per period</text>
+<path d="M45.00,916.00L310.00,916.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<text x="53.00" y="947.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="start" font-weight="700" fill="#347579">15</text>
+<text x="299.00" y="947.00" font-family="Helvetica,Arial,sans-serif" font-size="20" text-anchor="end" font-weight="700" fill="#123d43">+0 −3 +7</text>
+<polygon points="115.96,1014.00 145.98,1066.00 176.00,1066.00 191.01,1092.00 221.03,1092.00 236.04,1066.00 206.02,1066.00 191.01,1040.00 221.03,988.00 206.02,962.00 176.00,962.00 160.99,988.00 130.97,988.00" fill="#c3e0db" stroke="#133e44" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M115.96,1014.00L145.98,1066.00" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<path d="M191.01,1092.00L221.03,1092.00" stroke="#7d55a9" stroke-width="5" stroke-linecap="round"/>
+<path d="M191.01,1040.00L221.03,988.00" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<circle cx="115.96" cy="1014.00" r="4" fill="#0c3139" stroke="#ffffff" stroke-width="1"/>
+<text x="53.00" y="1127.00" font-family="Helvetica,Arial,sans-serif" font-size="19" text-anchor="start" font-weight="400" fill="#123d43">t = 1</text>
+<text x="301.00" y="1127.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="end" font-weight="400" fill="#326268">4 per period</text>
+<path d="M322.00,916.00L322.00,1148.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<path d="M331.00,916.00L596.00,916.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<text x="339.00" y="947.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="start" font-weight="700" fill="#347579">16</text>
+<text x="585.00" y="947.00" font-family="Helvetica,Arial,sans-serif" font-size="20" text-anchor="end" font-weight="700" fill="#123d43">+0 −3 −10</text>
+<polygon points="394.00,1013.14 418.00,1054.71 450.00,1054.71 466.00,1082.43 514.00,1082.43 530.00,1054.71 498.00,1054.71 482.00,1027.00 498.00,999.29 482.00,971.57 450.00,971.57 442.00,985.43 410.00,985.43" fill="#c3e0db" stroke="#133e44" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M394.00,1013.14L418.00,1054.71" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<path d="M466.00,1082.43L514.00,1082.43" stroke="#7d55a9" stroke-width="5" stroke-linecap="round"/>
+<path d="M450.00,971.57L442.00,985.43" stroke="#7d55a9" stroke-width="5" stroke-linecap="round"/>
+<circle cx="394.00" cy="1013.14" r="4" fill="#0c3139" stroke="#ffffff" stroke-width="1"/>
+<text x="339.00" y="1127.00" font-family="Helvetica,Arial,sans-serif" font-size="19" text-anchor="start" font-weight="400" fill="#123d43">t = 1/2</text>
+<text x="587.00" y="1127.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="end" font-weight="400" fill="#326268">4 per period</text>
+<path d="M608.00,916.00L608.00,1148.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<path d="M617.00,916.00L882.00,916.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<text x="625.00" y="947.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="start" font-weight="700" fill="#347579">17</text>
+<text x="871.00" y="947.00" font-family="Helvetica,Arial,sans-serif" font-size="20" text-anchor="end" font-weight="700" fill="#123d43">+0 +7 +11</text>
+<polygon points="679.20,1005.33 716.73,1070.33 741.75,1070.33 754.25,1092.00 804.29,1092.00 816.80,1070.33 791.78,1070.33 779.27,1048.67 816.80,983.67 804.29,962.00 779.27,962.00 766.76,983.67 691.71,983.67" fill="#c3e0db" stroke="#133e44" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M679.20,1005.33L716.73,1070.33" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<path d="M779.27,1048.67L816.80,983.67" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<path d="M766.76,983.67L691.71,983.67" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<circle cx="679.20" cy="1005.33" r="4" fill="#0c3139" stroke="#ffffff" stroke-width="1"/>
+<text x="625.00" y="1127.00" font-family="Helvetica,Arial,sans-serif" font-size="19" text-anchor="start" font-weight="400" fill="#123d43">t = 2</text>
+<text x="873.00" y="1127.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="end" font-weight="400" fill="#326268">4 per period</text>
+<path d="M894.00,916.00L894.00,1148.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<path d="M903.00,916.00L1168.00,916.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<text x="911.00" y="947.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="start" font-weight="700" fill="#347579">18</text>
+<text x="1157.00" y="947.00" font-family="Helvetica,Arial,sans-serif" font-size="20" text-anchor="end" font-weight="700" fill="#123d43">+1 +8 +10</text>
+<polygon points="952.69,1048.67 965.20,1070.33 1040.25,1070.33 1052.76,1092.00 1102.80,1092.00 1115.31,1070.33 1090.29,1070.33 1077.78,1048.67 1090.29,1027.00 1052.76,962.00 1027.75,962.00 990.22,1027.00 965.20,1027.00" fill="#c3e0db" stroke="#133e44" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M965.20,1070.33L1040.25,1070.33" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<path d="M1090.29,1027.00L1052.76,962.00" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<path d="M1027.75,962.00L990.22,1027.00" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<circle cx="952.69" cy="1048.67" r="4" fill="#0c3139" stroke="#ffffff" stroke-width="1"/>
+<text x="911.00" y="1127.00" font-family="Helvetica,Arial,sans-serif" font-size="19" text-anchor="start" font-weight="400" fill="#123d43">t = 2</text>
+<text x="1159.00" y="1127.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="end" font-weight="400" fill="#326268">2 per period</text>
+<path d="M1180.00,916.00L1180.00,1148.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<path d="M1189.00,916.00L1454.00,916.00" stroke="#cbdad6" stroke-width="1" stroke-linecap="round"/>
+<text x="1197.00" y="947.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="start" font-weight="700" fill="#347579">19</text>
+<text x="1443.00" y="947.00" font-family="Helvetica,Arial,sans-serif" font-size="20" text-anchor="end" font-weight="700" fill="#123d43">+2 −3 +7</text>
+<polygon points="1259.96,1014.00 1274.97,1040.00 1304.99,1040.00 1335.01,1092.00 1365.03,1092.00 1380.04,1066.00 1350.02,1066.00 1335.01,1040.00 1365.03,988.00 1350.02,962.00 1320.00,962.00 1304.99,988.00 1274.97,988.00" fill="#c3e0db" stroke="#133e44" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M1304.99,1040.00L1335.01,1092.00" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<path d="M1335.01,1092.00L1365.03,1092.00" stroke="#7d55a9" stroke-width="5" stroke-linecap="round"/>
+<path d="M1335.01,1040.00L1365.03,988.00" stroke="#c56130" stroke-width="5" stroke-linecap="round"/>
+<circle cx="1259.96" cy="1014.00" r="4" fill="#0c3139" stroke="#ffffff" stroke-width="1"/>
+<text x="1197.00" y="1127.00" font-family="Helvetica,Arial,sans-serif" font-size="19" text-anchor="start" font-weight="400" fill="#123d43">t = 1</text>
+<text x="1445.00" y="1127.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="end" font-weight="400" fill="#326268">6 per period</text>
+<text x="45.00" y="1182.00" font-family="Helvetica,Arial,sans-serif" font-size="18" text-anchor="start" font-weight="400" fill="#305c61">All 19 exceptions have verified six-corona disks. Each outline is fitted independently. See exceptions.tsv for exact parameters.</text>
+</svg>

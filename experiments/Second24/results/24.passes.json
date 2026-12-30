@@ -1,0 +1,97 @@
+[
+ {
+  "tag": "first",
+  "base": [
+   675715152,
+   "2ffd399c130a51a3e091fec672a5ecf6f1c9cbcc40a5eb4cdd260f8dd4df2198"
+  ],
+  "a": [
+   78506664,
+   "21edfd8b4e516d834e13473aec7cd887fe11c57ca64ca7db8ffc4d15877da0d9"
+  ],
+  "b": [
+   9896,
+   "3f5e91df6f365ea72c92505e2e1f50133d4ffe1399d7958ea5c3700ae5a12622"
+  ],
+  "high": [
+   9016,
+   "63b6663bbdfa231695fdfaf57ee555b5324b1c15ae6f581ec5efb1b0f23e426a"
+  ]
+ },
+ {
+  "tag": "second",
+  "base": [
+   134809312,
+   "a24751614283de73869f362f7afa6f3acd6e0fb288de3ec131a985ef9f5c5143"
+  ],
+  "a": [
+   2456824,
+   "957da1cf665ae33a2140ed15da8be26f52827e0232e42be6e5a6c052322006ba"
+  ],
+  "b": [
+   1184,
+   "1cd389354e26f62b8aadebe42d32f45116aace7f8434050bbeef1a892bfe1308"
+  ],
+  "high": [
+   1160,
+   "0434e776e8b75c2203d19a985c8cca7d05f7dec19575998ae0a928ab92910b52"
+  ]
+ },
+ {
+  "tag": "third",
+  "base": [
+   184328968,
+   "55a1394ba0f1abab6117ac9e08894c97274f5a7e9832414d0376a8b469975d47"
+  ],
+  "a": [
+   4226888,
+   "601edd78b57cfc77e5a5073471aa8f003eab7d0ecb57da80941197e29355ae21"
+  ],
+  "b": [
+   2056,
+   "a467931de0e56b49feda7e36eeba5d001b0d3e40eec9dbae0738b9004fc00824"
+  ],
+  "high": [
+   1888,
+   "e96e046e5ed5695ca5ae6a320d6c687a438f49b25d1c353240dd15ef9fdb14bd"
+  ]
+ },
+ {
+  "tag": "last",
+  "base": [
+   148068728,
+   "04a76b1f6b17263bea932bacbe9727d62a287b7a91690891138aeae588250141"
+  ],
+  "a": [
+   1092848,
+   "4ec5284b5c29ce1885cd1fff1782cf1f10dadd86704b358e72603e4cfbad4a67"
+  ],
+  "b": [
+   1384,
+   "862508ce48a80ae4b2408f61ddc1aabfc703ab2576ab5554919be86faf6f5a4b"
+  ],
+  "high": [
+   1336,
+   "8704a1299abcd9c5b4310c8d68d9da392a832098d34949feb9d3c353db165b2b"
+  ]
+ },
+ {
+  "tag": "tail",
+  "base": [
+   2784,
+   "9c63f5ff870d1fe7d7b51977c3a486361b7fd94ed6f4f99b8c13837e15dc9630"
+  ],
+  "a": [
+   2784,
+   "9c63f5ff870d1fe7d7b51977c3a486361b7fd94ed6f4f99b8c13837e15dc9630"
+  ],
+  "b": [
+   2784,
+   "9c63f5ff870d1fe7d7b51977c3a486361b7fd94ed6f4f99b8c13837e15dc9630"
+  ],
+  "high": [
+   2784,
+   "9c63f5ff870d1fe7d7b51977c3a486361b7fd94ed6f4f99b8c13837e15dc9630"
+  ]
+ }
+]

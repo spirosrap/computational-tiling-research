@@ -1,0 +1,7 @@
+PASS exact aggregate table
+PASS rejected altered input Reach24/results/24.ledger.json
+PASS rejected altered input GapCases/results/24-129.json
+PASS rejected altered input Second23/results/21.details.json
+PASS rejected altered input Second24/results/24.published.json
+PASS rejected altered input Order20/results/catalog.json
+PASS joined data and five corruption controls

@@ -1,0 +1,33 @@
+PASS SHA-256 47
+far junction words 13272
+PASS both orders, all junction words, full continuation and sum data
+PASS clauses 5209 72501
+PASS 23 spaces, 27 models, cuts on A-E F-K A-B, all six disk coronas
+PASS 111 period and sign controls
+PASS 40392 positive candidate partitions
+PASS 28643 choices for A 6569 infeasible 20827 covered 1247 pending
+PASS order chambers 39093 distinct 37413
+PASS initial support 2476
+PASS 6095 proof nodes [('children', 3772), ('cross', 645), ('dead', 618), ('geometry', 13), ('seed', 1), ('split', 2455), ('tiling', 2363)]
+PASS 28 branch and terminal controls
+PASS reduction
+PASS 13 residual cones, 39 open intervals and rays together
+PASS Y 3 [327, 17, 31, 22, 0, 4, [], [], []]
+PASS Y 4 [327, 17, 31, 22, 0, 4, [], [], []]
+PASS Y 5 [327, 17, 31, 22, 0, 4, [], [], []]
+PASS Y 6 [329, 17, 31, 22, 0, 4, [], [], []]
+PASS Y 7 [329, 17, 31, 22, 0, 4, [], [], []]
+PASS Y 8 [329, 17, 31, 22, 0, 4, [], [], []]
+PASS Y 9 [329, 17, 31, 22, 0, 4, [], [], []]
+PASS slab and mesh projection, initial failures [(2, 3), (3, 26), (4, 10)] and all seven Y eliminations
+PASS 20-261, strict 1 5 12 19 27, surviving K2 through K5 [656, 112, 19, 0]
+PASS 9 seed controls
+PASS SHA-256 10
+PASS real family, single-fraction tie, 31 copies, 3 final holes and both smaller pockets
+PASS equal 337 first states with two-depth support, 8 joint roots, 0 fourth, 0 strict third
+PASS a<b 337 first states with two-depth support, 8 joint roots, 0 fourth, 0 strict third
+PASS a>b 337 first states with two-depth support, 8 joint roots, 0 fourth, 0 strict third
+PASS 47 rejection controls and two single-pocket relaxations per range
+PASS Pockets11
+PASS Collars11
+PYTHON=/opt/homebrew/bin/python3 CXX=c++ sh replay.sh all  98.49s user 1.52s system 92% cpu 1:47.87 total

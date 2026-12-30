@@ -1,0 +1,22 @@
+{
+ "archive": {
+  "DepthTwo": "7a54c0f3b5f2f7263164707d77d819af58b575957a608d99a38a02aa2360e76e",
+  "Reach24": "1db56edd77970f0c03777854109e239eda2b9db53ec27db54737c74aba072a78"
+ },
+ "base": {
+  "24": "1c0ef12b3f32bbee91b0cb8430a5926a88fd72e49f94934960852f231ca2eb6d"
+ },
+ "base_lengths": {
+  "24": 142865618
+ },
+ "direct24": "b47ef72c14fef970aa118a97e8d531379749e103089a3c287d8f40784dae5d0f",
+ "early": {
+  "24": [
+   "76355736ff88396e4f4e45ab7fb0e459603f04b66452c52230e04d88763d1de4",
+   "e9043c06a7514a9a38ad7cce8c64167714b21fd1531ed7c7310d2bb8354ac396"
+  ]
+ },
+ "orders": [
+  24
+ ]
+}

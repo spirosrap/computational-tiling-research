@@ -7,3 +7,8 @@ __pycache__/
 build.*/
 .check.*/
 .DS_Store
+/experiments/Reach23/source/
+/experiments/Reach24/source/
+/experiments/Second23/source/
+/experiments/Second24/source/
+.scratch.*/

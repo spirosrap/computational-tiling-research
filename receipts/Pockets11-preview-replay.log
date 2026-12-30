@@ -1,0 +1,7 @@
+PASS SHA-256 10
+PASS real family, single-fraction tie, 31 copies, 3 final holes and both smaller pockets
+PASS equal 337 first states with two-depth support, 8 joint roots, 0 fourth, 0 strict third
+PASS a<b 337 first states with two-depth support, 8 joint roots, 0 fourth, 0 strict third
+PASS a>b 337 first states with two-depth support, 8 joint roots, 0 fourth, 0 strict third
+PASS 47 rejection controls and two single-pocket relaxations per range
+PASS Pockets11

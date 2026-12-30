@@ -1,0 +1,28 @@
+3.14.5 (main, May 10 2026, 10:21:34) [Clang 21.0.0 (clang-2100.0.123.102)]
+PASS SHA-256 55
+PASS 33 irredundant spaces and 41 model checks including signs and ties
+Examples, centroid coverage, exact six layers, group sizes Counter({4: 24, 2: 12, 6: 2, 1: 1, 3: 1, 8: 1})
+Dimensions Counter({6: 15, 7: 9, 5: 3, 1: 3, 2: 2, 3: 1})
+PASS ray tests including all models, seed and extra tie
+PASS 41 models at scale 1/3, integer disks, ties and mismatch rows
+PASS rejected controls 75
+PASS 23 SHA-256 records
+PASS arbitrary-isometry projection, counts, forced path and depth-four cuts {'tuples': 21, 'prefix': 16, 'pair': 8, 'single': 8}
+PASS original vertex frame, both strict witnesses, independent fourth-layer obstruction
+Tree totals {'blocked': 668, 'infeasible': 382, 'branch': 301, 'positive': 67, 'geometry 1': 11, 'geometry 2': 5, 'seed': 1}
+PASS 969 local contradictions with cone restrictions in 31 passes
+PASS independent cone sections {'blocked': 668, 'linear': 382, 'branch': 301, 'models': 67, 'geometry': 16, 'seed': 1}
+PASS secondary rejection of all 969 domains, 36 synchronous rounds
+Tree totals {'blocked': 668, 'infeasible': 382, 'branch': 301, 'positive': 67, 'geometry 1': 11, 'geometry 2': 5, 'seed': 1}
+PASS interval coverage, 138 cells and 10 discarded forbidden ties
+Tree totals {'blocked': 668, 'infeasible': 382, 'branch': 301, 'positive': 67, 'geometry 1': 11, 'geometry 2': 5, 'seed': 1}
+PASS interval coverage, 138 cells and 10 discarded forbidden ties
+PASS both exact placement programs {(1, 3): 13, (2, 3): 13, (1, 2): 53, (2, 2): 58, (1, 4): 1} and 7 separate controls
+PASS depth-two G disjunction, E exception and support at depth one
+PASS generated 6528 ray and root states, 411 acute junctions before arithmetic
+PASS first enumeration and all 1069 residual cases
+PASS both orders, all 17,760 junction words, full continuation and sum data
+PASS secondary rules 9125 83888
+PASS independent block partitions, full junctions, all 1069 records
+PASS Collars13 all
+PYTHON=/opt/homebrew/bin/python3 CXX=c++ sh replay.sh all  292.80s user 3.69s system 93% cpu 5:15.73 total
