@@ -1,0 +1,36 @@
+Verified manifest 61 files
+PASS ./verify_geometry.py status 0
+  registration 4 contacts 997 halo 101 slots 159 registered patterns 441 triples 64 sieve [(441, 64), (91, 5), (74, 1), (74, 0)] clean/dirty covers 2495 0 states 103
+  registration 5 contacts 1213 halo 123 slots 195 registered patterns 537 triples 78 sieve [(537, 78), (104, 5), (85, 1), (85, 0)] clean/dirty covers 4164 0 states 115
+  witness 4 n4-a.json 115 [(0, 1), (1, 5), (2, 10), (3, 23), (4, 33), (5, 43)] prefix topology [(1, 0), (1, 0), (1, 0), (1, 0), (1, 0), (1, 0)]
+  witness 4 n4-b.json 110 [(0, 1), (1, 5), (2, 10), (3, 23), (4, 33), (5, 38)] prefix topology [(1, 0), (1, 0), (1, 0), (1, 0), (1, 0), (1, 0)]
+  witness 5 n5.json 122 [(0, 1), (1, 5), (2, 11), (3, 23), (4, 36), (5, 46)] prefix topology [(1, 0), (1, 0), (1, 0), (1, 0), (1, 0), (1, 0)]
+  witness 4 n4-weak.json 99 [(0, 1), (1, 6), (2, 11), (3, 17), (4, 28), (5, 36)] prefix topology [(1, 0), (1, 0), (1, 0), (1, 0), (1, 0), (0, 1)]
+  PASS half-grid rhombus surround control (doubled axial units)
+PASS n3/audit.py status 0
+  trace replay nodes/dead/option tests/peak/root subtrees (710, 103, 15926, 91, {11: (91, 12), 12: (233, 76), 16: (60, 2), 21: (40, 1), 22: (39, 3), 23: (57, 2), 24: (58, 3), 25: (6, 1), 42: (43, 1), 44: (39, 1), 45: (43, 1)})
+  PASS independent geometry, primitive refutation, local relaxed bridge and strict lower checks
+PASS n4/validators/all88_replay.py status 0
+  rows 7916 exact menus tested against 696608 star choices, reuse 35963
+PASS n5/check.py proof56.txt 5 6 status 0
+  ACCEPT grid refutation n 5 K 6 nodes 372337 branches 372336 leaves 79418 peak 216
+PASS n5/check.py open55.txt 5 5 status 2
+  OPEN verified patch 222 poses 5721 nodes read n 5 K 5
+PASS n5/check.py open66.txt 6 6 status 2
+  OPEN verified patch 203 poses 144761 nodes read n 6 K 6
+PASS n5/check.py atlas66.txt 6 6 status 2
+  OPEN verified patch 171 poses 171 nodes read n 6 K 6
+PASS paired/verify.py status 0
+  Both finite traces closed at K=6.
+PASS paired/controls/verify.py status 0
+  verified four controls and ten corruptions
+PASS paired/verify.py --paths status 0
+  Verified four positive paths.
+PASS n5/tests/mutate.py status 0
+  OPEN verified patch 222 poses 5721 nodes read n 5 K 5
+  PASS 19 cases, last semantic mutation at node 372333
+PASS paired/local/mutations.py status 0
+PASS paired/mutations.py status 0
+  REJECTED 108 global corruptions
+Verified manifest 61 files
+ALL FINITE CHECKS PASSED (full); mathematical interface remains conditional.

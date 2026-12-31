@@ -1,10 +1,30 @@
 # Computational Tiling Research
 
-**Release v0.3.0 | 31 December 2026**
+**Release v0.4.0 | 31 December 2026**
 
 An independent, AI-assisted research notebook for exact computational geometry, tiling and Heesch numbers. We publish reproducible witnesses, scope-limited exclusions and methods that can be checked independently. This is not a claim to have solved the general Heesch problem, a new record, or established priority.
 
-## What is new in v0.3.0?
+## What is new in v0.4.0?
+
+[ShortMinusRods](experiments/ShortMinusRods/README.md) provides a reproducible computer-assisted argument for exact Heesch five for the known minus rods of 69, 93 and 117 triangular cells. Strict five-corona witnesses are checked separately from complete primitive-grid exclusion certificates for six, including holes and pinches. The arbitrary-isometry upper bound depends on the included informal registration and saturation argument; the finite certificates are independently replayable, not formally verified or externally peer reviewed.
+
+| Rod | Unit triangles | Strict five witnesses (copies) | No-six certificate |
+|---|---:|---|---|
+| T₃⁻ | 69 | 91, 92, 98 | 710 nodes |
+| T₄⁻ | 93 | 115, 110 | 7,916 nodes |
+| T₅⁻ | 117 | 122 | 372,337 nodes |
+
+The weaker upper-bound convention used here allows holes in any prefix, but still requires full preceding-layer interior containment and all-point contact. It is not the earlier Hh convention limited to outermost holes. Known geometry and relevant prior claims are credited in the [source ledger](experiments/ShortMinusRods/SOURCES.md). No novelty, priority, record or minimality is claimed. These rods exceed the compact challenge's span limit; the frozen compact evaluator remains NO-GO. Earlier census and marked-footprint counts are unchanged.
+
+[Download the standalone packet](https://github.com/spirosrap/computational-tiling-research/releases/download/v0.4.0/ShortMinusRods-v0.4.0.zip) (SHA-256 `01340b883080382c77411e01dbd9083847cd5c2b82d14601633d695779c173ff`). Replay from its extracted directory with Python 3.9+:
+
+```sh
+python3 -I -B replay.py
+```
+
+See the [mathematical proof](experiments/ShortMinusRods/PROOF.md), [review checklist](experiments/ShortMinusRods/REVIEW.md) and [full clean-extraction replay receipt](receipts/ShortMinusRods-v0.4.0-replay.log).
+
+## What was in v0.3.0?
 
 [MarkedFootprints](experiments/MarkedFootprints/README.md) classifies all **4,842,595 canonical ternary boundary-marking words** on five fixed refined triangular-grid footprints: 4,831,617 necessary no-five exclusions, 10,976 explicit periodic tilings, and two checked strict six-corona witnesses. No unresolved word remains in this finite marked domain. These are not additional unmarked shape counts.
 

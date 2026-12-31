@@ -1,0 +1,13 @@
+geometry 4 primitive 997 coarse 169 live 52 starts 16
+path-n4 PASS {"added_mates": 1, "arity_2": 4, "batches": 264, "cases": 1, "common": 4, "deletions": 890, "distinct_menus": 2317, "faces_1": 4310, "faces_2": 2787, "faces_4": 2684, "fixed_points": 8, "mate": 1, "mate_checks": 1464, "max_depth": 4, "max_size": 99, "pair_checks": 625, "passes": 33, "placed_common": 14, "placed_unit": 69, "split": 4, "target": 1, "unit": 23, "unsatisfied_rows": 19}
+cases [["last",3,33,4,0,0,0,1]]
+geometry 5 primitive 1213 coarse 205 live 62 starts 20
+path-n5 PASS {"added_mates": 1, "arity_2": 8, "arity_7": 2, "arity_9": 1, "batches": 632, "cases": 1, "common": 7, "deletions": 1711, "distinct_menus": 4087, "faces_1": 9665, "faces_2": 4537, "faces_4": 3486, "fixed_points": 18, "mate": 1, "mate_checks": 2563, "max_depth": 11, "max_size": 122, "pair_checks": 1115, "passes": 45, "placed_common": 30, "placed_unit": 67, "split": 11, "target": 1, "unit": 25, "unsatisfied_rows": 42}
+cases [["first",3,45,11,0,0,0,1]]
+geometry 6 primitive 1429 coarse 241 live 72 starts 24
+path-n6 PASS {"added_mates": 1, "arity_2": 9, "arity_3": 1, "arity_7": 1, "arity_8": 1, "arity_9": 1, "batches": 762, "cases": 1, "common": 7, "deletions": 2321, "distinct_menus": 5780, "faces_1": 11862, "faces_2": 6662, "faces_4": 8883, "fixed_points": 20, "mate": 1, "mate_checks": 4805, "max_depth": 13, "max_size": 171, "pair_checks": 2032, "passes": 59, "placed_common": 39, "placed_unit": 99, "split": 13, "target": 1, "unit": 37, "unsatisfied_rows": 48}
+cases [["last",3,59,13,0,0,0,1]]
+geometry 6 primitive 1429 coarse 241 live 72 starts 24
+path-n6changed PASS {"added_mates": 1, "arity_2": 9, "arity_3": 1, "arity_7": 1, "arity_8": 1, "arity_9": 1, "batches": 762, "cases": 1, "common": 7, "deletions": 2321, "distinct_menus": 5780, "faces_1": 11862, "faces_2": 6662, "faces_4": 8883, "fixed_points": 20, "mate": 1, "mate_checks": 4805, "max_depth": 13, "max_size": 171, "pair_checks": 2032, "passes": 59, "placed_common": 39, "placed_unit": 99, "split": 13, "target": 1, "unit": 37, "unsatisfied_rows": 48}
+cases [["last",3,59,13,0,0,0,1]]
+Verified four positive paths.

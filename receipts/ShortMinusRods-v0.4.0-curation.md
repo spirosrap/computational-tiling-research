@@ -1,0 +1,6 @@
+# v0.4.0 curation receipt
+The final packet is a copy of the reviewed private candidate, with release labels and licensing finalized in README.md, LICENSING.md, REVIEW.md, and RELEASE-NOTES.md (renamed from draft). Its packet SHA256SUMS was regenerated; the proof text, source ledger, numerical data and all checker scripts remain byte-identical to the candidate. The original candidate archive SHA-256 was 477795b33bf0bfb2feeb269fec1546e9a15318e9c2f8f9702e4b5aad42e47117.
+ 
+The prior v0.3.0 root RELEASE.sha256 check on a clean checkout had two pre-existing metadata mismatches (README.md and CITATION.cff); all other listed files matched. Those metadata files are updated for this release. The v0.4.0 root manifest is regenerated against the actual tracked tree. Earlier experiment files and previous release tags/assets are unchanged. This check is not a fresh rerun of the older census.
+ 
+The final downloadable ZIP is checked using its separate SHA-256 receipt and the packet's internal manifest. The clean-extraction replay log is included separately in this directory. The scope of the mathematical conclusions, attribution and licensing is stated in the packet. No new compact-candidate claim is included.

@@ -1,0 +1,46 @@
+REJECT duplicate object key - duplicate JSON key
+n 4
+OPEN single / pair 52 78
+REJECT one row case missing - object fields or case set
+REJECT last deletion omitted - unfinished deletion trace
+REJECT formal guest deletion omitted - unfinished deletion trace
+REJECT duplicate deletion - missing or repeated alternative
+REJECT same mate disallowed as own support - false or vacuous support deletion
+REJECT negative demand index - bad support index
+REJECT boolean alternative index - missing or repeated alternative
+REJECT claim open full case empty - unrestricted control must stay open
+REJECT open omission as contradiction - omission needs a genuinely empty clause
+REJECT mate retained in omission - false or vacuous support deletion
+REJECT one of the two row omissions retained - false or vacuous support deletion
+REJECT ignore overlap away from demands - false or vacuous support deletion
+REJECT ignore conflict with formal guest - false or vacuous support deletion
+n 5
+OPEN single / pair 62 92
+REJECT one row case missing - object fields or case set
+REJECT last deletion omitted - unfinished deletion trace
+REJECT formal guest deletion omitted - unfinished deletion trace
+REJECT duplicate deletion - missing or repeated alternative
+REJECT same mate disallowed as own support - false or vacuous support deletion
+REJECT negative demand index - bad support index
+REJECT boolean alternative index - missing or repeated alternative
+REJECT claim open full case empty - unrestricted control must stay open
+REJECT open omission as contradiction - omission needs a genuinely empty clause
+REJECT mate retained in omission - false or vacuous support deletion
+REJECT one of the two row omissions retained - false or vacuous support deletion
+REJECT ignore overlap away from demands - false or vacuous support deletion
+REJECT ignore conflict with formal guest - false or vacuous support deletion
+n 6
+OPEN single / pair 72 106
+REJECT one row case missing - object fields or case set
+REJECT last deletion omitted - unfinished deletion trace
+REJECT formal guest deletion omitted - unfinished deletion trace
+REJECT duplicate deletion - missing or repeated alternative
+REJECT same mate disallowed as own support - false or vacuous support deletion
+REJECT negative demand index - bad support index
+REJECT boolean alternative index - missing or repeated alternative
+REJECT claim open full case empty - unrestricted control must stay open
+REJECT open omission as contradiction - omission needs a genuinely empty clause
+REJECT mate retained in omission - false or vacuous support deletion
+REJECT one of the two row omissions retained - false or vacuous support deletion
+REJECT ignore overlap away from demands - false or vacuous support deletion
+REJECT ignore conflict with formal guest - false or vacuous support deletion

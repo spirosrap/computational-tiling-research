@@ -1,0 +1,52 @@
+geometry 5 primitive 1213 coarse 205 live 62 starts 20
+n5 first f=3. Poses use (rotation,sign,x,y). Faces use sums of vertices.
+start [(0, -1, 16, -38), (0, -1, 18, -36), (0, 1, -2, -2), (0, 1, 0, 0), (5, -1, -16, -10), (5, 1, 2, 8)]
+path - 6 rods unit adds 14 deletes 0
+path - 20 rods unit adds 2 deletes 0
+path - 22 rods common adds 6 deletes 132
+path - 28 rods unit adds 2 deletes 0
+path - 30 rods common adds 6 deletes 132
+path - 36 rods unit adds 1 deletes 0
+path - 37 rods unit adds 1 deletes 0
+path - 38 rods common adds 1 deletes 138
+path - 39 rods split adds 4 deletes 129
+  chose 0 new poses [(1, -1, 54, -60), (1, -1, 56, -58), (1, 1, 18, -42), (1, 1, 20, -40)]
+path 0 43 rods unit adds 4 deletes 0
+path 0 47 rods unit adds 4 deletes 0
+path 0 51 rods unit adds 2 deletes 0
+path 0 53 rods unit adds 2 deletes 0
+path 0 55 rods unit adds 2 deletes 0
+path 0 57 rods common adds 4 deletes 188
+path 0 61 rods split adds 2 deletes 143
+  chose 0 new poses [(0, -1, 24, -30), (0, 1, 6, 6)]
+path 00 63 rods common adds 6 deletes 130
+path 00 69 rods mate adds 1 deletes 0
+path 00 70 rods unit adds 18 deletes 0
+path 00 88 rods unit adds 5 deletes 0
+path 00 93 rods unit adds 6 deletes 0
+path 00 99 rods unit adds 4 deletes 0
+path 00 103 rods unit adds 5 deletes 0
+path 00 108 rods unit adds 1 deletes 0
+path 00 109 rods common adds 1 deletes 137
+path 00 110 rods split adds 2 deletes 128
+  chose 0 new poses [(0, -1, 28, -32), (0, 1, 10, 4)]
+path 000 112 rods unit adds 2 deletes 0
+path 000 114 rods unit adds 2 deletes 0
+path 000 116 rods unit adds 2 deletes 0
+path 000 118 rods unit adds 2 deletes 0
+path 000 120 rods common adds 8 deletes 174
+path 000 128 rods unit adds 1 deletes 0
+path 000 129 rods common adds 2 deletes 154
+path 000 131 rods split adds 2 deletes 115
+  chose 1 new poses [(1, -1, 74, -40), (1, 1, 38, -22)]
+path 0001 133 rods unit adds 11 deletes 0
+path 0001 144 rods empty no owner
+seed (1, 1, 48, -42) d 5 vacancy (190, -155) vertices ((63, -52), (64, -52), (63, -51))
+same original owners at (182, -151) currently covered by (1, -1, 62, -52)
+  singleton (1, -1, 66, -54) conflicts with cover on 93 triangles including (182, -151)
+  singleton (1, -1, 70, -56) conflicts with cover on 69 triangles including (182, -151)
+  singleton (1, -1, 74, -58) conflicts with cover on 45 triangles including (182, -151)
+  singleton (1, -1, 78, -60) conflicts with cover on 21 triangles including (182, -151)
+  singleton (1, 1, 46, -44) conflicts with cover on 114 triangles including (182, -151)
+  singleton (1, 1, 50, -46) conflicts with cover on 90 triangles including (182, -151)
+All 6 candidates blocked by the same installed rod.

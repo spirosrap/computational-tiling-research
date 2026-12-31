@@ -1,0 +1,113 @@
+Testing 4
+geometry 4 primitive 997 coarse 169 live 52 starts 16
+REJECT n mismatched / wrong header or requested problem
+REJECT K lowered / wrong header or requested problem
+REJECT positive mode in negative / wrong header or requested problem
+REJECT omit last start / missing or extra starting case
+REJECT repeat root case / duplicate or invalid start
+REJECT change plug index / wrong six starting poses
+REJECT omit starting mate / wrong six starting poses
+REJECT truncate proof / open branch or premature end
+REJECT extra event / event after closed tree
+REJECT alias pose / duplicate pose ID
+REJECT Boolean ID / illegal scalar type
+REJECT off lattice / off-lattice pose
+REJECT negative index / invalid reference
+REJECT duplicate option member / repeated pose in bundle
+REJECT remove a legal owner / first 0 - size 6: incomplete or spurious menu
+REJECT overlap inside option / internal overlap in option
+REJECT skip entire right subtree / open branch or premature end
+REJECT omit row demand / missing residual menu (46 of 47)
+REJECT omit face demand / missing residual menu (46 of 47)
+REJECT change row distance / row at incorrect distance
+REJECT change requester depth 3 / face at incorrect distance
+REJECT change requester depth 4 / face at incorrect distance
+REJECT change requester depth 5 / face at incorrect distance
+REJECT wrong BFS depth / wrong shortest distances
+REJECT bad mate source depth / inexact required mates
+REJECT omit required mate / inexact required mates
+REJECT reuse source as mate / inexact required mates
+REJECT demand exposed mate / missing or unnecessary mate step
+REJECT row with one outer member / row at incorrect distance
+REJECT omit singleton force / wrong forced set
+REJECT omit common force / wrong forced set
+REJECT reinsert an installed pose / wrong forced set
+REJECT delete same option against itself / compatible support exists
+REJECT mistake a shared pose for conflict / compatible support exists
+REJECT repeat erasure / dead or foreign deletion
+REJECT omit final erasure batch / support not at fixed point
+REJECT drop all support evidence / unsupported leaf requires exhausted menu
+REJECT misidentify unsupported clause / unsupported leaf requires exhausted menu
+REJECT incomplete split menu / split alternatives incomplete
+REJECT duplicate split option / duplicate branch option
+REJECT omit child / missing or extra child
+REJECT repeat child / missing or extra child
+REJECT false open exit / stalled or open leaf
+REJECT target as refutation / open or target is not a contradiction
+REJECT claim a nonempty menu is empty / empty leaf requires a real empty menu
+REJECT hide a real empty menu / missing residual menu (114 of 115)
+REJECT overlap with itself / no distinct installed collision
+REJECT wrong collision location / no distinct installed collision
+REJECT ignore a forced overlap / unreported overlap
+REJECT path submitted as exclusion / wrong header or requested problem
+REJECT real completed patch labelled empty / open or target is not a contradiction
+REJECT real completed patch labelled unsupported / open or target is not a contradiction
+REJECT actual no-demand state in negative mode / open or target is not a contradiction
+REJECT invalid final witness distances / last 3 1010 size 99: wrong shortest distances
+Testing 5
+geometry 5 primitive 1213 coarse 205 live 62 starts 20
+REJECT n mismatched / wrong header or requested problem
+REJECT K lowered / wrong header or requested problem
+REJECT positive mode in negative / wrong header or requested problem
+REJECT omit last start / missing or extra starting case
+REJECT repeat root case / duplicate or invalid start
+REJECT change plug index / wrong six starting poses
+REJECT omit starting mate / wrong six starting poses
+REJECT truncate proof / open branch or premature end
+REJECT extra event / event after closed tree
+REJECT alias pose / duplicate pose ID
+REJECT Boolean ID / illegal scalar type
+REJECT off lattice / off-lattice pose
+REJECT negative index / invalid reference
+REJECT duplicate option member / repeated pose in bundle
+REJECT remove a legal owner / first 0 - size 6: incomplete or spurious menu
+REJECT overlap inside option / internal overlap in option
+REJECT skip entire right subtree / open branch or premature end
+REJECT omit row demand / missing residual menu (52 of 53)
+REJECT omit face demand / missing residual menu (52 of 53)
+REJECT change row distance / row at incorrect distance
+REJECT change requester depth 3 / face at incorrect distance
+REJECT change requester depth 4 / face at incorrect distance
+REJECT change requester depth 5 / face at incorrect distance
+REJECT wrong BFS depth / wrong shortest distances
+REJECT bad mate source depth / inexact required mates
+REJECT omit required mate / inexact required mates
+REJECT reuse source as mate / inexact required mates
+REJECT demand exposed mate / missing or unnecessary mate step
+REJECT row with one outer member / row at incorrect distance
+REJECT omit singleton force / wrong forced set
+REJECT omit common force / wrong forced set
+REJECT reinsert an installed pose / wrong forced set
+REJECT delete same option against itself / compatible support exists
+REJECT mistake a shared pose for conflict / compatible support exists
+REJECT repeat erasure / dead or foreign deletion
+REJECT omit final erasure batch / support not at fixed point
+REJECT drop all support evidence / unsupported leaf requires exhausted menu
+REJECT misidentify unsupported clause / unsupported leaf requires exhausted menu
+REJECT incomplete split menu / split alternatives incomplete
+REJECT duplicate split option / duplicate branch option
+REJECT omit child / missing or extra child
+REJECT repeat child / missing or extra child
+REJECT false open exit / stalled or open leaf
+REJECT target as refutation / open or target is not a contradiction
+REJECT claim a nonempty menu is empty / empty leaf requires a real empty menu
+REJECT hide a real empty menu / missing residual menu (146 of 147)
+REJECT overlap with itself / no distinct installed collision
+REJECT wrong collision location / no distinct installed collision
+REJECT ignore a forced overlap / unreported overlap
+REJECT path submitted as exclusion / wrong header or requested problem
+REJECT real completed patch labelled empty / open or target is not a contradiction
+REJECT real completed patch labelled unsupported / open or target is not a contradiction
+REJECT actual no-demand state in negative mode / open or target is not a contradiction
+REJECT invalid final witness distances / first 3 00001011358 size 122: wrong shortest distances
+REJECTED 108 global corruptions
