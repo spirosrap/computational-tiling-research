@@ -1,10 +1,18 @@
 # Computational Tiling Research
 
-**Release v0.2.0 | 30 December 2026**
+**Release v0.3.0 | 31 December 2026**
 
 An independent, AI-assisted research notebook for exact computational geometry, tiling and Heesch numbers. We publish reproducible witnesses, scope-limited exclusions and methods that can be checked independently. This is not a claim to have solved the general Heesch problem, a new record, or established priority.
 
-## What is in the second release?
+## What is new in v0.3.0?
+
+[MarkedFootprints](experiments/MarkedFootprints/README.md) classifies all **4,842,595 canonical ternary boundary-marking words** on five fixed refined triangular-grid footprints: 4,831,617 necessary no-five exclusions, 10,976 explicit periodic tilings, and two checked strict six-corona witnesses. No unresolved word remains in this finite marked domain. These are not additional unmarked shape counts.
+
+The new model admits D6 orientations and integer fine-grid translations, including mixed coarse-registration cosets; shared fine edges require complementary signs and point contacts are unmarked. Strict coronas use the all-point contact graph with disk prefixes. Periodic tiling certificates do not imply strict graph-ball regularity. The finite Heesch-5 positive control is still missing; the larger-search evaluator gate remains NO-GO. No general Heesch-5 claim, priority or external peer review.
+
+[Download the verification packet](https://github.com/spirosrap/computational-tiling-research/releases/download/v0.3.0/MarkedFootprints-v0.3.0.tar.gz) (SHA-256 `97753914e8dd81b96f9929f6217fa4a75182887e83b830084e4005bd93e98104`). All 17 curated components passed fresh computational replay. See its reviewer guide for the proof scope and exact replay commands.
+
+## What was in v0.2.0?
 
 The five packets published in v0.1.0 are retained unchanged.
 
@@ -105,6 +113,6 @@ Some original packet readmes say "private" or refer to earlier private commit ID
 
 - A compact unmarked finite Heesch-5 candidate within the Yukon bounds remains unresolved.
 - Historical priority and independent external mathematical review remain open.
-- Larger hexapillar constructions, other exploratory deformation studies, raw census streams and the nonomino packing project are not in this second release.
+- Larger hexapillar constructions, other exploratory deformation studies, raw census streams and the nonomino packing project are not included in these published packets.
 
 Research directed by Spiros Raptis with AI-assisted computation, verification and exposition. Feedback on a specific proof step or independently replayed example is welcome. Original software is licensed under MIT; original documentation and authored certificates under CC BY 4.0. Third-party materials are excluded from these grants. See [licensing and attribution](LICENSING.md).
